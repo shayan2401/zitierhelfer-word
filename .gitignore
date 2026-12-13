@@ -1,0 +1,4 @@
+quelle/tests/lesedaten/
+quelle/tests/erkennung-soll.json
+node_modules/
+.env

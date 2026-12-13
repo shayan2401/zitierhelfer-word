@@ -14,7 +14,7 @@ Word lädt Add-ins nur von einer HTTPS-Adresse. Der Ordner `docs/` wird dort ver
 
 Danach das Manifest für diese Adresse bauen:
 
-    node bauen.mjs ../knowledge/zitierhelfer12.html https://shayan2401.github.io/zitierhelfer-word
+    node bauen.mjs quelle/zitierhelfer12.html https://shayan2401.github.io/zitierhelfer-word
 
 Das schreibt `docs/taskpane.html` und `manifest.xml`.
 
@@ -38,7 +38,7 @@ Danach steht auf der Registerkarte **Start** ein Knopf **Zitierhelfer** (§), de
 
 ## 3. Neue Version des Zitierhelfers übernehmen
 
-    node bauen.mjs ../knowledge/zitierhelfer13.html https://shayan2401.github.io/zitierhelfer-word
+    node bauen.mjs quelle/zitierhelfer13.html https://shayan2401.github.io/zitierhelfer-word
 
 und `docs/` neu veröffentlichen. Das Manifest bleibt gleich, in Word ist nichts zu tun. (Nur wenn sich `manifest.xml` ändert, muss das Add-in in Word neu geladen und der Office-Cache geleert werden.) Bricht `bauen.mjs` mit „Stelle … gefunden“ ab, hat sich eine Stelle im Zitierhelfer geändert, an der die Word-Knöpfe hängen.
 
@@ -46,10 +46,10 @@ Die KI-Erkennung kommt über den Zitierhelfer selbst mit: Was im HTML steckt, st
 
 ## Prüfen
 
-    node ../knowledge/tests/christandl.test.mjs docs/taskpane.html
-    node ../knowledge/tests/zitate.test.mjs docs/taskpane.html
-    node ../knowledge/tests/erkennung.test.mjs docs/taskpane.html
-    node ../knowledge/tests/ki.test.mjs docs/taskpane.html
+    node quelle/tests/christandl.test.mjs docs/taskpane.html
+    node quelle/tests/zitate.test.mjs docs/taskpane.html
+    node quelle/tests/erkennung.test.mjs docs/taskpane.html
+    node quelle/tests/ki.test.mjs docs/taskpane.html
     node tests/word.test.mjs          # braucht Playwright und Chrome; Word wird nachgebaut
 
 ## Gut zu wissen

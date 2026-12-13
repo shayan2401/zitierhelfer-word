@@ -1,0 +1,129 @@
+{
+  "zitate": {
+    "aufsatz": {
+      "erst": "<i>Rabl</i>, Neue Rechtsprechung zur Form einer fremdhändigen letztwilligen Verfügung, die aus mehreren Blättern (Bögen) besteht, NZ 2020, 1 (5)",
+      "folge": "<i>Rabl</i>, NZ 2020, 1 (5)"
+    },
+    "besprechung": {
+      "erst": "<i>Schwarzenegger</i>, Neues zur Rechtsnatur der reinen Stundung in § 765 Abs 2 ABGB – Zugleich eine Besprechung der E 2 Ob 49/19y, EF-Z 2020, 70 (71)",
+      "folge": "<i>Schwarzenegger</i>, EF-Z 2020, 70 (71)"
+    },
+    "buch": {
+      "erst": "<i>Deixler-Hübner</i>, Scheidung, Ehe und Lebensgemeinschaft<sup>13</sup> (2019) Rz 24",
+      "folge": "<i>Deixler-Hübner</i>, Scheidung<sup>13</sup> Rz 24"
+    },
+    "kommentar": {
+      "erst": "<i>Nemeth/Niedermayr</i> in <i>Schwimann/Kodek</i> (Hrsg), ABGB Praxiskommentar IV<sup>5</sup> (2018) § 781 ABGB Rz 4",
+      "folge": "<i>Nemeth/Niedermayr</i> in <i>Schwimann/Kodek</i>, ABGB IV<sup>5</sup> § 781 ABGB Rz 4"
+    },
+    "kbb": {
+      "erst": "<i>Musger</i> in <i>P. Bydlinski/Perner/Spitzer</i> (Hrsg), Kommentar zum ABGB<sup>7</sup> (2023) § 725 ABGB Rz 1",
+      "folge": "<i>Musger</i> in KBB<sup>7</sup> § 725 ABGB Rz 1"
+    },
+    "klang": {
+      "erst": "<i>Christandl</i> in <i>Fenyves/Kerschner/Vonkilch</i> (Hrsg), Großkommentar zum ABGB – Klang-Kommentar<sup>3</sup> – §§ 647-755 (2021) § 745 ABGB Rz 40",
+      "folge": "<i>Christandl</i> in <i>Fenyves/Kerschner/Vonkilch</i>, ABGB<sup>3</sup> (Klang) § 745 ABGB Rz 40"
+    },
+    "onlinekommentar": {
+      "erst": "<i>Mondel/Knechtel</i> in <i>Kletečka/Schauer</i> (Hrsg), ABGB-ON<sup>1.04</sup> § 552 ABGB Rz 3 (Stand 1.2.2020, rdb.at)",
+      "folge": "<i>Mondel/Knechtel</i> in <i>Kletečka/Schauer</i>, ABGB-ON<sup>1.04</sup> § 552 ABGB Rz 3"
+    },
+    "sammelband": {
+      "erst": "<i>Mondel</i>, Letztwillige Verfügungen einschließlich Erbunwürdigkeits- und Enterbungsgründe, in <i>Deixler-Hübner/Schauer</i> (Hrsg), Erbrecht NEU (2015) 47 (49)",
+      "folge": "<i>Mondel</i> in <i>Deixler-Hübner/Schauer</i> 47 (49)"
+    },
+    "handbuch": {
+      "erst": "<i>Oberhumer</i>, Besondere Vermächtnisnehmer, in <i>Ferrari/Likar-Peer</i> (Hrsg), Handbuch Erbrecht<sup>2</sup> (2020) Rz 6.11",
+      "folge": "<i>Oberhumer</i> in <i>Ferrari/Likar-Peer</i>, HB Erbrecht<sup>2</sup> Rz 6.11"
+    },
+    "festschrift": {
+      "erst": "<i>Umlauft</i>, Fragen im Zusammenhang mit der Pflichtteilsberechtigung gem § 783 Abs 1 ABGB idF ErbRÄG 2015 als Voraussetzung für die unbefristete Schenkungshinzurechnung, in FS Bittner (2018) 719 (721)",
+      "folge": "<i>Umlauft</i> in FS Bittner 719 (721)"
+    },
+    "loseblatt": {
+      "erst": "<i>Vrba</i>, A.I. Begriff und Voraussetzungen des ersatzfähigen Schadens, in <i>Vrba</i> (Hrsg), Schadenersatz in der Praxis (48. Lfg Juni 2023) Rz 15",
+      "folge": "<i>Vrba</i>, A.I., in <i>Vrba</i> Rz 15"
+    },
+    "online": {
+      "erst": "<i>Statistik Austria</i>, Armut und soziale Eingliederung, http://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/soziales/armut_und_soziale_eingliederung/index.html (Stand 24.7.2017)",
+      "folge": "<i>Statistik Austria</i>, Armut, http://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/soziales/armut_und_soziale_eingliederung/index.html"
+    },
+    "stichwort": {
+      "erst": "<i>Muster</i>, Prokura, in RDB Keywords<sup>1</sup> Rz 2 (Stand 11.10.2021, rdb.at)",
+      "folge": "<i>Muster</i>, Prokura, in RDB Keywords<sup>1</sup> Rz 2"
+    },
+    "entscheidung": {
+      "erst": "OGH 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93 (<i>Kietaibl</i>) = NZ 2020/4 (<i>Welser</i>) = Zak 2020/40",
+      "folge": null
+    },
+    "mehrere": {
+      "erst": "OGH 2 Ob 145/18i NZ 2019/70; 2 Ob 55/15z iFamZ 2016/166 (<i>Hofmann</i>)",
+      "folge": null
+    },
+    "ris": {
+      "erst": "RIS-Justiz RS0061119, zuletzt OGH 14 Os 108/08a SSt 2008/48 = EvBl 2008/174",
+      "folge": null
+    },
+    "anmerkung": {
+      "erst": "<i>Tschugguel</i>, Testamentsbindung im unmittelbaren Anschluss – Anmerkung zu OGH 2 Ob 4/21h, EF-Z 2021, 181 (182)",
+      "folge": "<i>Tschugguel</i>, EF-Z 2021, 181 (182)"
+    },
+    "egmr": {
+      "erst": "EGMR 3.2.2011, 35637/03, <i>Sporer/Österreich</i>, EF-Z 2011/33 (<i>Nademleinsky</i>) = iFamZ 2011/5 (<i>Klaar</i>)",
+      "folge": null
+    },
+    "eugh": {
+      "erst": "EuGH C-558/16, <i>Mahnkopf</i>, ECLI:EU:C:2018:138, JEV 2018/8 (<i>Rudolf</i>)",
+      "folge": null
+    },
+    "regierungsvorlage": {
+      "erst": "ErläutRV 688 BlgNR 25. GP 20",
+      "folge": null
+    },
+    "ministerialentwurf": {
+      "erst": "ME FamRÄG 2008, 198/ME 23. GP Erläut 3",
+      "folge": null
+    },
+    "ausschussbericht": {
+      "erst": "JAB 1158 BlgNR 17. GP 4",
+      "folge": null
+    },
+    "richtlinie": {
+      "erst": "RL (EU) 2019/771 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über bestimmte vertragsrechtliche Aspekte des Warenkaufs, zur Änderung der Verordnung (EU) 2017/2394 und der Richtlinie 2009/22/EG sowie zur Aufhebung der Richtlinie 1999/44/EG, ABl L 2019/136, 28",
+      "folge": "WarenkaufRL 2019/771 ABl L 2019/136, 28"
+    },
+    "verordnung": {
+      "erst": "VO (EU) 650/2012 des Europäischen Parlaments und des Rates vom 4. Juli 2012 über die Zuständigkeit, das anzuwendende Recht, die Anerkennung und Vollstreckung von Entscheidungen und die Annahme und Vollstreckung öffentlicher Urkunden in Erbsachen sowie zur Einführung eines Europäischen Nachlasszeugnisses, ABl L 2012/201, 107",
+      "folge": "EU-ErbrechtsVO (EU) 650/2012 ABl L 2012/201, 107"
+    },
+    "gesetz": {
+      "erst": "Allgemeines bürgerliches Gesetzbuch JGS 1811/946 idF BGBl I 2025/111",
+      "folge": "ABGB"
+    }
+  },
+  "literaturverzeichnis": [
+    "<i>P. Bydlinski/Perner/Spitzer</i> (Hrsg), Kommentar zum ABGB<sup>7</sup> (2023)",
+    "<i>Deixler-Hübner</i>, Scheidung, Ehe und Lebensgemeinschaft<sup>13</sup> (2019)",
+    "<i>Fenyves/Kerschner/Vonkilch</i> (Hrsg), Großkommentar zum ABGB – Klang-Kommentar<sup>3</sup> – §§ 647-755 (2021)",
+    "<i>Kletečka/Schauer</i> (Hrsg), ABGB-ON<sup>1.04</sup> (rdb.at)",
+    "<i>Mondel</i>, Letztwillige Verfügungen einschließlich Erbunwürdigkeits- und Enterbungsgründe, in <i>Deixler-Hübner/Schauer</i> (Hrsg), Erbrecht NEU (2015) 47",
+    "<i>Muster</i>, Prokura, in RDB Keywords<sup>1</sup> (Stand 11.10.2021, rdb.at)",
+    "<i>Oberhumer</i>, Besondere Vermächtnisnehmer, in <i>Ferrari/Likar-Peer</i> (Hrsg), Handbuch Erbrecht<sup>2</sup> (2020)",
+    "<i>Rabl</i>, Neue Rechtsprechung zur Form einer fremdhändigen letztwilligen Verfügung, die aus mehreren Blättern (Bögen) besteht, NZ 2020, 1",
+    "<i>Schwarzenegger</i>, Neues zur Rechtsnatur der reinen Stundung in § 765 Abs 2 ABGB – Zugleich eine Besprechung der E 2 Ob 49/19y, EF-Z 2020, 70",
+    "<i>Schwimann/Kodek</i> (Hrsg), ABGB Praxiskommentar IV<sup>5</sup> (2018)",
+    "<i>Statistik Austria</i>, Armut und soziale Eingliederung, http://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/soziales/armut_und_soziale_eingliederung/index.html (Stand 24.7.2017)",
+    "<i>Tschugguel</i>, Testamentsbindung im unmittelbaren Anschluss – Anmerkung zu OGH 2 Ob 4/21h, EF-Z 2021, 181",
+    "<i>Umlauft</i>, Fragen im Zusammenhang mit der Pflichtteilsberechtigung gem § 783 Abs 1 ABGB idF ErbRÄG 2015 als Voraussetzung für die unbefristete Schenkungshinzurechnung, in FS Bittner (2018) 719",
+    "<i>Vrba</i>, A.I. Begriff und Voraussetzungen des ersatzfähigen Schadens, in <i>Vrba</i> (Hrsg), Schadenersatz in der Praxis (48. Lfg Juni 2023)"
+  ],
+  "judikaturverzeichnis": [
+    "EuGH C-558/16, <i>Mahnkopf</i>, ECLI:EU:C:2018:138, JEV 2018/8 (<i>Rudolf</i>)",
+    "EGMR 3.2.2011, 35637/03, <i>Sporer/Österreich</i>, EF-Z 2011/33 (<i>Nademleinsky</i>) = iFamZ 2011/5 (<i>Klaar</i>)",
+    "OGH <span class=\"fehlt\">[Datum fehlt]</span>, 2 Ob 55/15z iFamZ 2016/166 (<i>Hofmann</i>)",
+    "OGH <span class=\"fehlt\">[Datum fehlt]</span>, 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93 (<i>Kietaibl</i>) = NZ 2020/4 (<i>Welser</i>) = Zak 2020/40",
+    "OGH <span class=\"fehlt\">[Datum fehlt]</span>, 2 Ob 145/18i NZ 2019/70",
+    "OGH <span class=\"fehlt\">[Datum fehlt]</span>, 14 Os 108/08a SSt 2008/48 = EvBl 2008/174",
+    "RIS-Justiz RS0061119, <span class=\"fehlt\">[Datum fehlt]</span>"
+  ]
+}
