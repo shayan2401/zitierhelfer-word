@@ -38,7 +38,7 @@ Die Zitierregeln werden nur im Zitierhelfer gepflegt. Das Add-in übernimmt sie 
 
 ## Produktvorgaben (Reza)
 
-1. **Die Prüfung entscheiden Regeln, nicht die KI.** Ob es eine Quelle gibt, bestätigt allein das RIS. Die KI erfindet nichts und bestätigt nichts. Im Protokoll steht bei Literatur „Existenz nicht geprüft“.
+1. **Die Prüfung entscheiden Regeln, nicht die KI.** Treffer werden über RIS oder EUR-Lex bestätigt. KI-Angaben können falsch sein. Im Protokoll steht bei Literatur „Existenz nicht geprüft“.
 2. **Sonnet 5.5** (`claude-sonnet-5-5`) erkennt und zerlegt die Zitate, in Paketen zu 15 Zitaten.
 3. **Opus 5.5** (`claude-opus-5-5`) kommt nur bei schwierigen Fällen zum Einsatz (`kiSchwierig`: Kommentar, Sammelwerk, mehrere EuGH-Rechtssachen, alte SZ/SSt, unsichere Felder).
 4. **Für Anwälte:** EU-Hosting, keine Speicherung der Schriftsätze, kein Training mit Kundendaten, ein Prüfprotokoll mit den RIS-Treffern.
@@ -52,6 +52,8 @@ node quelle/tests/christandl.test.mjs docs/taskpane.html   # 49 Christandl-Beisp
 node quelle/tests/zitate.test.mjs docs/taskpane.html       # Sollwerte aller Quellenarten
 node quelle/tests/erkennung.test.mjs docs/taskpane.html    # nur lokal, braucht lesedaten/
 node quelle/tests/ki.test.mjs docs/taskpane.html           # nur lokal, braucht lesedaten/
+node tests/import.test.mjs
+node tests/oberflaeche.test.mjs
 PLAYWRIGHT=<pfad>/playwright/index.mjs node tests/word.test.mjs
 PLAYWRIGHT=<pfad>/playwright/index.mjs node tests/pruefer.test.mjs   # fragt RIS live ab
 ```
@@ -62,17 +64,17 @@ Nach einer Änderung `docs/` committen und pushen, dann aktualisiert GitHub Page
 
 - **RIS:** `https://data.bka.gv.at/ris/api/v2.6/Judikatur?Applikation=Justiz|Vfgh|Vwgh&Geschaeftszahl=…` oder `&Rechtssatznummer=RS…`. Die Schnittstelle erlaubt CORS (`*`). Treffer sind meist Rechtssätze. Datum und „Veröff:“ einer Entscheidung stehen in `Entscheidungstexte.item[]`, VfSlg/VwSlg in `Sammlungsnummer`.
 - **Claude API:** direkt aus dem Browser (`anthropic-dangerous-direct-browser-access`). Der Schlüssel liegt nur lokal in `localStorage["zitierhelfer-claude-schluessel"]`.
-- **CSP:** `bauen.mjs` erlaubt nur `appsforoffice.microsoft.com` (Office.js) und `data.bka.gv.at`. `api.anthropic.com` kommt aus der CSP des Zitierhelfers.
+- **CSP:** `bauen.mjs` erlaubt nur `appsforoffice.microsoft.com` (Office.js) sowie `data.bka.gv.at` und `eur-lex.europa.eu`. `api.anthropic.com` kommt aus der CSP des Zitierhelfers.
 
 ## Stand (13.12.2026)
 
 - Das Add-in läuft in Word im Web. Getestet sind Fußnote einfügen (mit Leerzeichen nach dem Zeichen, kursiv richtig) und Fußnoten prüfen.
-- Der Zitat-Prüfer prüft Form, OGH/VfGH/VwGH über RIS (Existenz, Datum, fehlende amtliche Sammlung), EuGH nur auf die Form, und Literatur über die KI-Zerlegung mit Neuaufbau nach ARTEN.
+- Der Zitat-Prüfer prüft Form, OGH/VfGH/VwGH über RIS (Existenz, Datum, fehlende amtliche Sammlung), EuGH auf Form und soweit zugänglich auf Urteil und ECLI, und Literatur über die KI-Zerlegung mit Neuaufbau nach ARTEN.
 
 ## Offene Punkte
 
 - **EU-Betrieb:** Claude über AWS Bedrock in Frankfurt (eu-central-1) mit einem kleinen EU-Backend. Seitenleiste und KI-Aufrufe laufen dann darüber. Wartet auf ein AWS-Konto. Bis dahin nur mit Testdokumenten arbeiten, die direkte Claude-API verarbeitet nicht EU-only.
-- **EuGH:** Ob es die Entscheidung gibt, wird nicht geprüft (Abgleich über CURIA oder EUR-Lex fehlt).
-- **Zitat-Prüfer:** Kommalisten wie „OGH 1 Ob 1/20a, 2 Ob 2/21b“ und „RIS-Justiz RS…, zuletzt OGH …“ werden nur teilweise geprüft.
-- `kiSenden` in `pruefer.js` ist eine Kopie aus `kiRufen` (8b). Bei Gelegenheit in 8b zusammenführen.
-- Noch nicht in Word für Mac und Windows getestet.
+- **EUR-Lex** prüft einfache C- und T-Urteile über CELEX und ECLI-Metadaten. Bei blockierten oder nicht eindeutigen Antworten manuell nachsehen. Keine automatische Bestätigung von Beschlüssen oder verbundenen Verfahren.
+- Kommalisten, mehrere RS-Nummern und „zuletzt“ werden getrennt geprüft. Die Zugehörigkeit zur Entscheidungskette und die zeitliche Reihenfolge sind gesondert zu prüfen.
+- Word für Mac, Windows und Web mit echten Dokumenten erneut testen. Die Playwright-Tests simulieren Office.js. Bei Bedarf CHROME und PLAYWRIGHT als Pfade setzen.
+- `kiSenden` liegt gemeinsam in Abschnitt 8b. Prüfungen deduplizieren identische KI-Eingaben und verarbeiten bis zu vier Datenbankabfragen parallel. Nur kurze eindeutige Formkorrekturen werden zum Einsetzen angeboten.

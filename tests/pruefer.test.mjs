@@ -2,7 +2,7 @@
 // Aufruf:  node tests/pruefer.test.mjs        (vorher: node bauen.mjs ...)
 const { chromium } = await import(process.env.PLAYWRIGHT || "playwright");
 import assert from "node:assert/strict";
-import path from "node:path";
+
 
 const FUSSNOTEN = [
   "Vgl OGH 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93 (Kietaibl) = NZ 2020/4 (Welser) = Zak 2020/40.",
@@ -25,7 +25,7 @@ const OFFICE = `
 window.Word = { run: async f => f({ sync: async () => {}, document: { body: { footnotes: { load() {}, items: ${JSON.stringify(FUSSNOTEN)}.map(t => ({ body: { text: t } })) } } } }) };
 window.Office = { HostType: { Word: "Word" }, context: { requirements: { isSetSupported: () => true } }, onReady: f => setTimeout(() => f({ host: "Word" })) };`;
 
-let browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+let browser = await chromium.launch({ executablePath: process.env.CHROME });
 let p = await browser.newPage();
 let fehler = [], kiAnfragen = [];
 p.on("pageerror", e => fehler.push(e.message));
@@ -35,11 +35,11 @@ await p.route("https://api.anthropic.com/**", function (r) {
   r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" },
     body: JSON.stringify({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(KI_ANTWORT) }] }) });
 });
-await p.goto("file://" + path.resolve(path.dirname(new URL(import.meta.url).pathname), "../docs/taskpane.html"));
+await p.goto(new URL("../docs/taskpane.html",import.meta.url).href);
 await p.evaluate(() => { localStorage.clear(); localStorage.setItem("zitierhelfer-claude-schluessel", "test"); });
-await p.reload();
-await p.click("#prueferStart");
-await p.waitForFunction(() => /Zitate geprüft|ging nicht/.test(document.getElementById("prueferMeldung").textContent), null, { timeout: 60000 });
+await p.reload();await p.click("#tab2");
+await p.click("#tab1");await p.click("#prueferStart");
+await p.waitForFunction(() => /Zitate? geprüft|ging nicht/.test(document.getElementById("prueferMeldung").textContent), null, { timeout: 60000 });
 let protokoll = await p.evaluate(() => pruefErgebnis.map(x => ({ fn: x.fn, zitat: x.zitat, stufe: x.stufe, befunde: x.befunde, ris: x.ris && x.ris.text })));
 for (let x of protokoll) console.log(x.stufe.padEnd(7), "Fn", x.fn, x.zitat, "\n         ", x.befunde.join(" | "), x.ris ? "\n          RIS: " + x.ris : "");
 let finde = z => protokoll.find(x => x.zitat === z);

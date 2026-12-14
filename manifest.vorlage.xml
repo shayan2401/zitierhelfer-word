@@ -6,19 +6,19 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>ccda1daf-95ce-4830-a666-f3b0fed0ca36</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.3.0.0</Version>
   <ProviderName>Reza</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
-  <DisplayName DefaultValue="Zitierhelfer"/>
+  <DisplayName DefaultValue="et owl."/>
   <Description DefaultValue="Zitate nach Christandl, Zitierweise Stand 2026, als Fußnote einfügen."/>
   <IconUrl DefaultValue="{ADRESSE}/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="{ADRESSE}/icon-64.png"/>
-  <SupportUrl DefaultValue="{ADRESSE}/taskpane.html"/>
+  <SupportUrl DefaultValue="{ADRESSE}/taskpane.html?v=130"/>
   <Hosts>
     <Host Name="Document"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="{ADRESSE}/taskpane.html"/>
+    <SourceLocation DefaultValue="{ADRESSE}/taskpane.html?v=130"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -63,13 +63,13 @@
         <bt:Image id="Icon.80" DefaultValue="{ADRESSE}/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Seitenleiste" DefaultValue="{ADRESSE}/taskpane.html"/>
+        <bt:Url id="Seitenleiste" DefaultValue="{ADRESSE}/taskpane.html?v=130"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="Zitierhelfer.Name" DefaultValue="Zitierhelfer"/>
+        <bt:String id="Zitierhelfer.Name" DefaultValue="et owl."/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="Zitierhelfer.Tipp" DefaultValue="Öffnet den Zitierhelfer in der Seitenleiste."/>
+        <bt:String id="Zitierhelfer.Tipp" DefaultValue="Öffnet et owl. in der Seitenleiste."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

@@ -1,0 +1,932 @@
+{
+  "arten": {
+    "aufsatz": {
+      "gruppe": "Literatur",
+      "name": "Aufsatz in einer Zeitschrift",
+      "felder": [
+        [
+          "autor",
+          "Autor (Nachname)",
+          "Rabl"
+        ],
+        [
+          "titel",
+          "Titel",
+          "Neue Rechtsprechung zur Form einer fremdhändigen letztwilligen Verfügung, die aus mehreren Blättern (Bögen) besteht"
+        ],
+        [
+          "zeitschrift",
+          "Zeitschrift",
+          "NZ"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2020"
+        ],
+        [
+          "anfang",
+          "Erste Seite",
+          "1"
+        ],
+        [
+          "seite",
+          "Zitierte Seite (optional)",
+          "5",
+          "frei"
+        ]
+      ]
+    },
+    "besprechung": {
+      "gruppe": "Literatur",
+      "name": "Entscheidungsbesprechung (Aufsatz)",
+      "hinweis": "Das ist ein Aufsatz und keine Glosse. Glossen findest du unter Judikatur.",
+      "felder": [
+        [
+          "autor",
+          "Autor (Nachname)",
+          "Schwarzenegger"
+        ],
+        [
+          "titel",
+          "Titel",
+          "Neues zur Rechtsnatur der reinen Stundung in § 765 Abs 2 ABGB – Zugleich eine Besprechung der E 2 Ob 49/19y"
+        ],
+        [
+          "zeitschrift",
+          "Zeitschrift",
+          "EF-Z"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2020"
+        ],
+        [
+          "anfang",
+          "Erste Seite",
+          "70"
+        ],
+        [
+          "seite",
+          "Zitierte Seite (optional)",
+          "71",
+          "frei"
+        ]
+      ]
+    },
+    "buch": {
+      "gruppe": "Literatur",
+      "name": "Monographie oder Lehrbuch",
+      "felder": [
+        [
+          "autor",
+          "Autor (mehrere mit / trennen)",
+          "Deixler-Hübner"
+        ],
+        [
+          "titel",
+          "Titel",
+          "Scheidung, Ehe und Lebensgemeinschaft"
+        ],
+        [
+          "kurztitel",
+          "Kurztitel für das Folgezitat (optional)",
+          "Scheidung",
+          "frei"
+        ],
+        [
+          "auflage",
+          "Auflage (bei der 1. leer lassen)",
+          "13",
+          "frei"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2019"
+        ],
+        [
+          "stelle",
+          "Fundstelle (Rz oder Seite)",
+          "Rz 24"
+        ]
+      ]
+    },
+    "kommentar": {
+      "gruppe": "Literatur",
+      "name": "Kommentar",
+      "felder": [
+        [
+          "autor",
+          "Bearbeiter",
+          "Nemeth/Niedermayr"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "Schwimann/Kodek"
+        ],
+        [
+          "titel",
+          "Titel mit Band",
+          "ABGB Praxiskommentar IV"
+        ],
+        [
+          "kurztitel",
+          "Kurztitel für das Folgezitat (optional)",
+          "ABGB IV",
+          "frei"
+        ],
+        [
+          "auflage",
+          "Auflage (bei der 1. leer lassen)",
+          "5",
+          "frei"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2018"
+        ],
+        [
+          "stelle",
+          "Fundstelle",
+          "§ 781 ABGB Rz 4"
+        ]
+      ]
+    },
+    "kbb": {
+      "gruppe": "Literatur",
+      "name": "Kommentar: KBB",
+      "felder": [
+        [
+          "autor",
+          "Bearbeiter",
+          "Musger"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "P. Bydlinski/Perner/Spitzer"
+        ],
+        [
+          "auflage",
+          "Auflage",
+          "7"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2023"
+        ],
+        [
+          "stelle",
+          "Fundstelle",
+          "§ 725 ABGB Rz 1"
+        ]
+      ]
+    },
+    "klang": {
+      "gruppe": "Literatur",
+      "name": "Kommentar: Klang",
+      "felder": [
+        [
+          "autor",
+          "Bearbeiter",
+          "Christandl"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "Fenyves/Kerschner/Vonkilch"
+        ],
+        [
+          "auflage",
+          "Auflage",
+          "3"
+        ],
+        [
+          "band",
+          "Paragrafen des Bandes",
+          "§§ 647-755"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2021"
+        ],
+        [
+          "stelle",
+          "Fundstelle",
+          "§ 745 ABGB Rz 40"
+        ]
+      ]
+    },
+    "onlinekommentar": {
+      "gruppe": "Literatur",
+      "name": "Kommentar: online (zB ABGB-ON)",
+      "hinweis": "Ergibt sich das Gesetz schon aus dem Titel, kann es bei der Fundstelle entfallen: „§ 552 Rz 3“.",
+      "felder": [
+        [
+          "autor",
+          "Bearbeiter",
+          "Mondel/Knechtel"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "Kletečka/Schauer"
+        ],
+        [
+          "titel",
+          "Titel",
+          "ABGB-ON"
+        ],
+        [
+          "kurztitel",
+          "Kurztitel für das Folgezitat (optional)",
+          "",
+          "frei"
+        ],
+        [
+          "auflage",
+          "Version (leer lassen, wenn es keine gibt)",
+          "1.04",
+          "frei"
+        ],
+        [
+          "stelle",
+          "Fundstelle",
+          "§ 552 ABGB Rz 3"
+        ],
+        [
+          "stand",
+          "Stand (Datum)",
+          "1.2.2020"
+        ],
+        [
+          "datenbank",
+          "Datenbank",
+          "rdb.at"
+        ]
+      ]
+    },
+    "sammelband": {
+      "gruppe": "Literatur",
+      "name": "Beitrag in einem Sammelband",
+      "felder": [
+        [
+          "autor",
+          "Autor des Beitrags",
+          "Mondel"
+        ],
+        [
+          "titel",
+          "Titel des Beitrags",
+          "Letztwillige Verfügungen einschließlich Erbunwürdigkeits- und Enterbungsgründe"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "Deixler-Hübner/Schauer"
+        ],
+        [
+          "band",
+          "Titel des Sammelbands",
+          "Erbrecht NEU"
+        ],
+        [
+          "auflage",
+          "Auflage (bei der 1. leer lassen)",
+          "",
+          "frei"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2015"
+        ],
+        [
+          "anfang",
+          "Erste Seite",
+          "47"
+        ],
+        [
+          "seite",
+          "Zitierte Seite (optional)",
+          "49",
+          "frei"
+        ]
+      ]
+    },
+    "handbuch": {
+      "gruppe": "Literatur",
+      "name": "Beitrag in einem Handbuch mit Randzahlen (zB Handbuch Erbrecht)",
+      "hinweis": "Handbuch mit Seitenzahlen? Dann „Beitrag in einem Sammelband“ wählen. Handbuch von einem Autor? Dann „Monographie oder Lehrbuch“.",
+      "felder": [
+        [
+          "autor",
+          "Autor des Beitrags",
+          "Oberhumer"
+        ],
+        [
+          "titel",
+          "Titel des Beitrags",
+          "Besondere Vermächtnisnehmer"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "Ferrari/Likar-Peer"
+        ],
+        [
+          "band",
+          "Titel des Handbuchs",
+          "Handbuch Erbrecht"
+        ],
+        [
+          "kurzband",
+          "Kurztitel für das Folgezitat",
+          "HB Erbrecht"
+        ],
+        [
+          "auflage",
+          "Auflage (bei der 1. leer lassen)",
+          "2",
+          "frei"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2020"
+        ],
+        [
+          "stelle",
+          "Fundstelle",
+          "Rz 6.11"
+        ]
+      ]
+    },
+    "festschrift": {
+      "gruppe": "Literatur",
+      "name": "Beitrag in einer Festschrift",
+      "felder": [
+        [
+          "autor",
+          "Autor des Beitrags",
+          "Umlauft"
+        ],
+        [
+          "titel",
+          "Titel des Beitrags",
+          "Fragen im Zusammenhang mit der Pflichtteilsberechtigung gem § 783 Abs 1 ABGB idF ErbRÄG 2015 als Voraussetzung für die unbefristete Schenkungshinzurechnung"
+        ],
+        [
+          "fs",
+          "Festschrift für (Nachname)",
+          "Bittner"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2018"
+        ],
+        [
+          "anfang",
+          "Erste Seite",
+          "719"
+        ],
+        [
+          "seite",
+          "Zitierte Seite (optional)",
+          "721",
+          "frei"
+        ]
+      ]
+    },
+    "loseblatt": {
+      "gruppe": "Literatur",
+      "name": "Beitrag in einem Loseblattwerk",
+      "felder": [
+        [
+          "autor",
+          "Autor des Beitrags",
+          "Vrba"
+        ],
+        [
+          "kapitel",
+          "Gliederungspunkt",
+          "A.I."
+        ],
+        [
+          "titel",
+          "Titel des Beitrags",
+          "Begriff und Voraussetzungen des ersatzfähigen Schadens"
+        ],
+        [
+          "hrsg",
+          "Herausgeber",
+          "Vrba"
+        ],
+        [
+          "band",
+          "Titel des Werks",
+          "Schadenersatz in der Praxis"
+        ],
+        [
+          "lieferung",
+          "Lieferung",
+          "48. Lfg Juni 2023"
+        ],
+        [
+          "stelle",
+          "Fundstelle",
+          "Rz 15"
+        ]
+      ]
+    },
+    "online": {
+      "gruppe": "Literatur",
+      "name": "Online-Publikation",
+      "hinweis": "Ist kein Stand angegeben, trage das Datum des letzten Abrufs ein.",
+      "felder": [
+        [
+          "autor",
+          "Autor oder Institution",
+          "Statistik Austria"
+        ],
+        [
+          "titel",
+          "Titel",
+          "Armut und soziale Eingliederung"
+        ],
+        [
+          "kurztitel",
+          "Kurztitel für das Folgezitat (optional)",
+          "Armut",
+          "frei"
+        ],
+        [
+          "url",
+          "Internetadresse",
+          "http://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/soziales/armut_und_soziale_eingliederung/index.html"
+        ],
+        [
+          "stand",
+          "Stand (Datum)",
+          "24.7.2017",
+          "frei"
+        ],
+        [
+          "abruf",
+          "Zuletzt abgerufen am (nur ohne Stand)",
+          "",
+          "frei"
+        ]
+      ]
+    },
+    "stichwort": {
+      "gruppe": "Literatur",
+      "name": "Online-Stichwort (zB RDB Keywords, Lexis Briefings)",
+      "hinweis": "Diese Art kommt im Leitfaden nicht vor. Die Form ist dem Onlinekommentar nachgebildet.",
+      "felder": [
+        [
+          "autor",
+          "Autor (Nachname)",
+          "Muster"
+        ],
+        [
+          "titel",
+          "Stichwort",
+          "Prokura"
+        ],
+        [
+          "werk",
+          "Sammlung",
+          "RDB Keywords"
+        ],
+        [
+          "auflage",
+          "Version (leer lassen, wenn es keine gibt)",
+          "1",
+          "frei"
+        ],
+        [
+          "stelle",
+          "Fundstelle (optional)",
+          "Rz 2",
+          "frei"
+        ],
+        [
+          "stand",
+          "Stand",
+          "11.10.2021"
+        ],
+        [
+          "datenbank",
+          "Datenbank",
+          "rdb.at"
+        ]
+      ]
+    },
+    "entscheidung": {
+      "gruppe": "Judikatur",
+      "name": "Entscheidung (OGH)",
+      "hinweis": "Hier zitierst du die Entscheidung selbst. Den Glossenautor schreibst du in Klammern hinter die Fundstelle.",
+      "felder": [
+        [
+          "gericht",
+          "Gericht",
+          "OGH"
+        ],
+        [
+          "zahl",
+          "Geschäftszahl",
+          "2 Ob 143/19x"
+        ],
+        [
+          "fundstellen",
+          "Fundstellen, eine pro Zeile (leer lassen, wenn unveröffentlicht)",
+          "Zak 2020/40\nNZ 2020/4 (Welser)\nSZ 2019/115\nEvBl 2020/93 (Kietaibl)",
+          "frei"
+        ],
+        [
+          "datum",
+          "Entscheidungsdatum (nötig, wenn unveröffentlicht, und für das Verzeichnis)",
+          "",
+          "frei"
+        ]
+      ]
+    },
+    "mehrere": {
+      "gruppe": "Judikatur",
+      "name": "Mehrere Entscheidungen",
+      "hinweis": "Reihe die Entscheidungen selbst nach Wichtigkeit. Das Programm behält deine Reihenfolge.",
+      "felder": [
+        [
+          "gericht",
+          "Gericht",
+          "OGH"
+        ],
+        [
+          "liste",
+          "Entscheidungen, eine pro Zeile",
+          "2 Ob 145/18i NZ 2019/70\n2 Ob 55/15z iFamZ 2016/166 (Hofmann)"
+        ]
+      ]
+    },
+    "ris": {
+      "gruppe": "Judikatur",
+      "name": "RIS-Rechtssatz (Entscheidungskette)",
+      "felder": [
+        [
+          "rs",
+          "RS-Nummern, eine pro Zeile",
+          "RS0061119"
+        ],
+        [
+          "ursprung",
+          "Datum der ursprünglichen Entscheidung (nur für das Verzeichnis)",
+          "",
+          "frei"
+        ],
+        [
+          "gericht",
+          "Zuletzt: Gericht (optional)",
+          "OGH",
+          "frei"
+        ],
+        [
+          "zahl",
+          "Zuletzt: Geschäftszahl (optional)",
+          "14 Os 108/08a",
+          "frei"
+        ],
+        [
+          "fundstellen",
+          "Zuletzt: Fundstellen, eine pro Zeile (optional)",
+          "EvBl 2008/174\nSSt 2008/48",
+          "frei"
+        ],
+        [
+          "datum",
+          "Zuletzt: Datum (nötig, wenn unveröffentlicht, und für das Verzeichnis)",
+          "",
+          "frei"
+        ]
+      ]
+    },
+    "anmerkung": {
+      "gruppe": "Judikatur",
+      "name": "Anmerkung zu einer Entscheidung (Glosse als Aufsatz)",
+      "hinweis": "Hier zitierst du die Anmerkung, nicht die Entscheidung.",
+      "felder": [
+        [
+          "autor",
+          "Autor der Anmerkung",
+          "Tschugguel"
+        ],
+        [
+          "titel",
+          "Titel",
+          "Testamentsbindung im unmittelbaren Anschluss – Anmerkung zu OGH 2 Ob 4/21h"
+        ],
+        [
+          "zeitschrift",
+          "Zeitschrift",
+          "EF-Z"
+        ],
+        [
+          "jahr",
+          "Jahr",
+          "2021"
+        ],
+        [
+          "anfang",
+          "Erste Seite",
+          "181"
+        ],
+        [
+          "seite",
+          "Zitierte Seite (optional)",
+          "182",
+          "frei"
+        ]
+      ]
+    },
+    "egmr": {
+      "gruppe": "Judikatur",
+      "name": "EGMR",
+      "felder": [
+        [
+          "datum",
+          "Entscheidungsdatum",
+          "3.2.2011"
+        ],
+        [
+          "gk",
+          "Große Kammer (GK)?",
+          "nein"
+        ],
+        [
+          "zahl",
+          "Beschwerdenummer",
+          "35637/03"
+        ],
+        [
+          "parteien",
+          "Parteien",
+          "Sporer/Österreich"
+        ],
+        [
+          "fundstellen",
+          "Fundstellen, eine pro Zeile (optional)",
+          "iFamZ 2011/5 (Klaar)\nEF-Z 2011/33 (Nademleinsky)",
+          "frei"
+        ]
+      ]
+    },
+    "eugh": {
+      "gruppe": "Judikatur",
+      "name": "EuGH, EuG oder EuGöD",
+      "hinweis": "Das Gericht erkennt das Programm am Buchstaben der Rechtssache: C = EuGH, T = EuG, F = EuGöD.",
+      "felder": [
+        [
+          "zahl",
+          "Rechtssache",
+          "C-558/16"
+        ],
+        [
+          "name",
+          "Name der Rechtssache",
+          "Mahnkopf"
+        ],
+        [
+          "ecli",
+          "ECLI",
+          "ECLI:EU:C:2018:138"
+        ],
+        [
+          "rn",
+          "Randnummer (optional, wenn du eine bestimmte Aussage belegst)",
+          "",
+          "frei"
+        ],
+        [
+          "fundstellen",
+          "Fundstellen, eine pro Zeile (optional)",
+          "JEV 2018/8 (Rudolf)",
+          "frei"
+        ]
+      ]
+    },
+    "regierungsvorlage": {
+      "gruppe": "Materialien",
+      "name": "Erläuterungen zur Regierungsvorlage",
+      "felder": [
+        [
+          "nummer",
+          "Nummer der Beilage",
+          "688"
+        ],
+        [
+          "gp",
+          "Gesetzgebungsperiode",
+          "25"
+        ],
+        [
+          "seite",
+          "Seite",
+          "20"
+        ]
+      ]
+    },
+    "ministerialentwurf": {
+      "gruppe": "Materialien",
+      "name": "Ministerialentwurf",
+      "felder": [
+        [
+          "titel",
+          "Kurzbezeichnung des Gesetzes",
+          "FamRÄG 2008"
+        ],
+        [
+          "nummer",
+          "Nummer des Entwurfs",
+          "198"
+        ],
+        [
+          "gp",
+          "Gesetzgebungsperiode",
+          "23"
+        ],
+        [
+          "seite",
+          "Seite der Erläuterungen (optional)",
+          "3",
+          "frei"
+        ]
+      ]
+    },
+    "ausschussbericht": {
+      "gruppe": "Materialien",
+      "name": "Ausschussbericht",
+      "hinweis": "JAB = Bericht des Justizausschusses, AB = Bericht eines anderen Ausschusses.",
+      "felder": [
+        [
+          "ausschuss",
+          "Ausschuss",
+          "JAB"
+        ],
+        [
+          "nummer",
+          "Nummer der Beilage",
+          "1158"
+        ],
+        [
+          "gp",
+          "Gesetzgebungsperiode",
+          "17"
+        ],
+        [
+          "seite",
+          "Seite",
+          "4"
+        ]
+      ]
+    },
+    "richtlinie": {
+      "gruppe": "Rechtsquellen",
+      "name": "EU-Richtlinie",
+      "felder": [
+        [
+          "zusatz",
+          "Zusatz vor der Nummer (bei älteren RL leer lassen)",
+          "(EU)",
+          "frei"
+        ],
+        [
+          "nummer",
+          "Nummer",
+          "2019/771"
+        ],
+        [
+          "titel",
+          "Titel ab „des Europäischen Parlaments …“",
+          "des Europäischen Parlaments und des Rates vom 20. Mai 2019 über bestimmte vertragsrechtliche Aspekte des Warenkaufs, zur Änderung der Verordnung (EU) 2017/2394 und der Richtlinie 2009/22/EG sowie zur Aufhebung der Richtlinie 1999/44/EG"
+        ],
+        [
+          "kurzname",
+          "Kurzbezeichnung für das Folgezitat",
+          "WarenkaufRL"
+        ],
+        [
+          "reihe",
+          "Amtsblatt: Reihe",
+          "L"
+        ],
+        [
+          "abl",
+          "Amtsblatt: Jahr/Nummer",
+          "2019/136"
+        ],
+        [
+          "seite",
+          "Amtsblatt: erste Seite",
+          "28"
+        ]
+      ]
+    },
+    "verordnung": {
+      "gruppe": "Rechtsquellen",
+      "name": "EU-Verordnung",
+      "hinweis": "Verordnungen bis 2015: Nummer/Jahr. Danach: Jahr/Nummer.",
+      "felder": [
+        [
+          "zusatz",
+          "Zusatz vor der Nummer",
+          "(EU)"
+        ],
+        [
+          "nummer",
+          "Nummer",
+          "650/2012"
+        ],
+        [
+          "titel",
+          "Titel ab „des Europäischen Parlaments …“",
+          "des Europäischen Parlaments und des Rates vom 4. Juli 2012 über die Zuständigkeit, das anzuwendende Recht, die Anerkennung und Vollstreckung von Entscheidungen und die Annahme und Vollstreckung öffentlicher Urkunden in Erbsachen sowie zur Einführung eines Europäischen Nachlasszeugnisses"
+        ],
+        [
+          "kurzname",
+          "Kurzbezeichnung für das Folgezitat",
+          "EU-ErbrechtsVO"
+        ],
+        [
+          "reihe",
+          "Amtsblatt: Reihe",
+          "L"
+        ],
+        [
+          "abl",
+          "Amtsblatt: Jahr/Nummer",
+          "2012/201"
+        ],
+        [
+          "seite",
+          "Amtsblatt: erste Seite",
+          "107"
+        ]
+      ]
+    },
+    "gesetz": {
+      "gruppe": "Rechtsquellen",
+      "name": "Österreichische Rechtsvorschrift",
+      "hinweis": "BGBl I = Gesetze, II = Verordnungen, III = Staatsverträge.",
+      "felder": [
+        [
+          "titel",
+          "Titel in Langform",
+          "Allgemeines bürgerliches Gesetzbuch"
+        ],
+        [
+          "stamm",
+          "Stammfassung",
+          "JGS 1811/946"
+        ],
+        [
+          "idf",
+          "Aktuelle Fassung (optional)",
+          "BGBl I 2025/111",
+          "frei"
+        ],
+        [
+          "abk",
+          "Abkürzung",
+          "ABGB"
+        ]
+      ]
+    }
+  },
+  "auswahl": {
+    "gk": [
+      "nein",
+      "ja"
+    ],
+    "ausschuss": [
+      "JAB",
+      "AB"
+    ],
+    "reihe": [
+      "L",
+      "C",
+      "S"
+    ]
+  },
+  "mehrzeilig": [
+    "fundstellen",
+    "rs",
+    "liste"
+  ]
+}

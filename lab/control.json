@@ -1,0 +1,21 @@
+[
+ {"id": "kontrolle-ogh", "lines": ["Lexis 360", "OGH 26.6.2007, 1 Ob 60/07s"], "expect": {"art": "entscheidung", "zahl": "1 Ob 60/07s", "datum": "26.6.2007", "erst": "OGH 26.6.2007, 1 Ob 60/07s"}},
+ {"id": "kontrolle-zak", "lines": ["Lexis 360", "Beispiel, Die Frist, Zak 2023/57, 42"], "expect": {"art": "aufsatz", "autor": "Beispiel", "titel": "Die Frist", "jahr": "2023", "anfang": "42", "zeitschrift": "Zak"}},
+ {"id": "kein-datum", "lines": ["Lexis 360", "OGH 2 Ob 33/20x"], "expect": null},
+ {"id": "falsches-datum", "lines": ["Lexis 360", "OGH 31.2.2022, 1 Ob 2/22x"], "expect": null},
+ {"id": "fremdzitat", "lines": ["Lexis 360", "Ein Aufsatz", "OGH 1.1.2020, 2 Ob 1/20x"], "expect": null},
+ {"id": "mehrdeutig", "lines": ["Lexis 360", "Test, Beitrag A, Zak 2022/7, 4", "Test, Beitrag B, Zak 2022/8, 5"], "expect": null},
+ {"id": "kein-treffer", "lines": ["Unbekannter Text ohne bibliografische Daten"], "expect": null},
+ {"id": "kontrolle-etikett", "lines": ["Verfasst von: Weber", "Werktitel: Die Anfechtung", "Druckjahr: 2022"], "expect": {"art": "buch", "autor": "Weber", "titel": "Die Anfechtung", "jahr": "2022"}},
+ {"id": "volltext-0", "lines": ["Lexis 360®", "OGH Volltexte", "OGH 2Ob13/23z", "OGH · 2Ob13/23z ·3.4.2023"], "expect": {"art": "entscheidung", "zahl": "2 Ob 13/23z", "datum": "3.4.2023", "gericht": "OGH"}},
+ {"id": "volltext-1", "lines": ["Lexis 360®", "OGH Volltexte", "OGH 4Ob17/22a", "OGH · 4Ob17/22a ·01. 02. 2022"], "expect": {"art": "entscheidung", "zahl": "4 Ob 17/22a", "datum": "1.2.2022", "gericht": "OGH"}},
+ {"id": "volltext-2", "lines": ["Lexis 360®", "OGH Volltexte", "OGH 9ObA22/21b", "OGH · 9ObA22/21b ·2.3.2022"], "expect": {"art": "entscheidung", "zahl": "9 ObA 22/21b", "datum": "2.3.2022", "gericht": "OGH"}},
+ {"id": "konflikt", "lines": ["Lexis 360®", "OGH Volltexte", "OGH 3Ob12/24a", "OGH · 3Ob13/24a ·1.2.2025"], "expect": null},
+ {"id": "rechtssatz-kein-volltext", "lines": ["Lexis 360®", "OGH Rechtssätze", "OGH 3Ob12/24a", "OGH · 3Ob12/24a ·1.2.2025"], "expect": null},
+ {"id": "fachbeitrag-0", "lines": ["Lexis 360®", "Zak - Fachblatt", "Neue", "Fragen", "Thema · Mag. Lena Beispiel, LL.M. (Test) · Zak 2025/58 · Zak 2025, 147 · Heft 7"], "expect": {"art": "aufsatz", "autor": "Beispiel", "titel": "Neue Fragen", "zeitschrift": "Zak", "jahr": "2025", "anfang": "147"}},
+ {"id": "fachbeitrag-1", "lines": ["Lexis 360®", "TestZ - Fachblatt", "Neue", "Fragen", "Thema · Mag. Lena Beispiel, LL.M. (Test) · TestZ 2025/58 · TestZ 2025, 147 · Heft 7"], "expect": {"art": "aufsatz", "autor": "Beispiel", "titel": "Neue Fragen", "zeitschrift": "TestZ", "jahr": "2025", "anfang": "147"}},
+ {"id": "fachbeitrag-2", "lines": ["Lexis 360®", "EF-Z - Fachblatt", "Neue", "Fragen", "Thema · Mag. Lena Beispiel, LL.M. (Test) · EF-Z 2025/58 · EF-Z 2025, 147 · Heft 7"], "expect": {"art": "aufsatz", "autor": "Beispiel", "titel": "Neue Fragen", "zeitschrift": "EF-Z", "jahr": "2025", "anfang": "147"}},
+ {"id": "fachbeitrag-3", "lines": ["Lexis 360®", "RdW - Fachblatt", "Neue", "Fragen", "Thema · Mag. Lena Beispiel, LL.M. (Test) · RdW 2025/58 · RdW 2025, 147 · Heft 7"], "expect": {"art": "aufsatz", "autor": "Beispiel", "titel": "Neue Fragen", "zeitschrift": "RdW", "jahr": "2025", "anfang": "147"}},
+ {"id": "buch-holdout", "lines": ["Buchtitel: Privatrecht", "Erscheinungsjahr: 2020", "Autorin: Eva Klein"], "expect": {"art": "buch", "autor": "Klein", "jahr": "2020", "titel": "Privatrecht"}},
+ {"id": "jahrkonflikt", "lines": ["Lexis 360®", "Fristen", "Thema · Eva Kern · Zak 2024/123 · Zak 2025, 12"], "expect": null}
+]
