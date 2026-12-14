@@ -33,7 +33,7 @@ function zitateTeilen(text) {
   }).filter(t => t !== "");
 }
 
-// Formregeln, die für jedes Zitat gelten (Christandl)
+// Formregeln, die für jedes Zitat gelten (AZR)
 function formPruefen(z) {
   let b = [];
   let null0 = z.match(/\b0\d\.\d{1,2}\.\d{4}\b|\b\d{1,2}\.0\d\.\d{4}\b/);
@@ -174,7 +174,7 @@ async function zitatPruefen(z, ki) {
     await risPruefen(e, p);
     if (ohneDatum) { p.stufe = "fehler"; p.befunde.push("Unveröffentlicht: mit Datum zitieren, " + (e.w.datum ? "laut RIS „" + e.w.gericht + " " + e.w.datum + ", " + e.w.zahl + "“." : "zB „OGH 26.6.2007, 1 Ob 60/07s“.")); }
     let soll = ohneTags(ARTEN.entscheidung.erst({ ...e.w, zahl: zahlSchreiben(e.w.zahl), datum: e.w.fundstellen ? "" : e.w.datum })) + (e.rest || "");
-    if ((e.w.fundstellen || e.w.datum) && !ohneDatum && !gleich(soll, z)) p.befunde.push("Nach Christandl: " + soll);
+    if ((e.w.fundstellen || e.w.datum) && !ohneDatum && !gleich(soll, z)) p.befunde.push("Nach AZR: " + soll);
     p.quelle = e;
   } else if (ki && ki.art === "entscheidung" && ki.w.zahl && RIS_APP[(ki.w.gericht || "").split(" ")[0]]) {
     // Von der KI zerlegt, aber geprüft wird wie jede Entscheidung: über RIS
@@ -188,7 +188,7 @@ async function zitatPruefen(z, ki) {
     let a = ARTEN[ki.art];
     if (a.warne && a.warne(ki.w)) p.befunde.push(a.warne(ki.w));
     let erst = ohneTags(a.erst(ki.w)), folge = a.folge ? ohneTags(a.folge(ki.w)) : "";
-    if (!gleich(erst, z) && !gleich(folge, z)) p.befunde.push("Nach Christandl (KI-Vorschlag, bitte prüfen): " + (folge && z.length < erst.length * 0.7 ? folge : erst));
+    if (!gleich(erst, z) && !gleich(folge, z)) p.befunde.push("Nach AZR (KI-Vorschlag, bitte prüfen): " + (folge && z.length < erst.length * 0.7 ? folge : erst));
     p.befunde.push("Existenz nicht geprüft (Literatur).");
     p.quelle = ki;
   } else {

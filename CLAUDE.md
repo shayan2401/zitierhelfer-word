@@ -1,20 +1,20 @@
 # Zitierhelfer: Übergabe für die Weiterarbeit
 
-Zitate für österreichische juristische Arbeiten nach **Christandl, „Zitierweise Stand 2026“ (Uni Graz)**, als Webseite und als Word-Add-in. Sprache im Code, in Kommentaren und in der Oberfläche: Deutsch.
+Zitate für österreichische juristische Arbeiten nach **AZR („Zitierweise Stand 2026“, Uni Graz)**, als Webseite und als Word-Add-in. Sprache im Code, in Kommentaren und in der Oberfläche: Deutsch.
 
 ## Regeln für jede Änderung
 
 - **Kleinste vollständige Lösung**, kein Over-Engineering. Was es im Code schon gibt, wiederverwenden.
-- **Vor der Übergabe unabhängig prüfen lassen**: Code-Review plus alle Tests unten. Die 49 Christandl-Beispiele müssen wörtlich stimmen.
+- **Vor der Übergabe unabhängig prüfen lassen**: Code-Review plus alle Tests unten. Die 49 AZR-Beispiele müssen wörtlich stimmen.
 - **Nie ins Repo** (es ist öffentlich): `quelle/tests/lesedaten/` (Volltexte aus RDB, Urteile, private Dateien), `erkennung-soll.json`, API-Schlüssel, Schriftsätze.
 
 ## Zitierstandard
 
-Es gilt Christandl. Andere Leitfäden (AZR, JKU) dienen nur zum Abgleich, bei Abweichungen gilt Christandl. Dazu kommen diese Vorgaben:
+Es gilt AZR. Der Standard heißt in Code, Oberfläche, Tests und Texten immer „AZR“, nie nach einer Person. Andere Leitfäden (JKU) dienen nur zum Abgleich, bei Abweichungen gilt AZR. Dazu kommen diese Vorgaben:
 - Das Datum steht ohne führende Null: `26.6.2007`.
 - Veröffentlichte Entscheidungen zitiert man ohne Datum, mit Fundstellen: `OGH 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93 (Kietaibl)`.
 - Unveröffentlichte Entscheidungen zitiert man mit Datum und Aktenzeichen: `OGH 26.6.2007, 1 Ob 60/07s`.
-- Amtliche Sammlungen (SZ, SSt, VfSlg, VwSlg) stehen zuerst (Christandl Regel 2 d). Bis 2001 mit Band/Nummer (`SZ 72/7`), ab 2002 mit Jahr/Nummer (`SZ 2019/115`).
+- Amtliche Sammlungen (SZ, SSt, VfSlg, VwSlg) stehen zuerst (AZR Regel 2 d). Bis 2001 mit Band/Nummer (`SZ 72/7`), ab 2002 mit Jahr/Nummer (`SZ 2019/115`).
 - Nach dem ECLI darf beim EuGH die Randnummer als optionales Feld stehen.
 
 ## Aufbau
@@ -48,7 +48,7 @@ Die Zitierregeln werden nur im Zitierhelfer gepflegt. Das Add-in übernimmt sie 
 
 ```
 node bauen.mjs quelle/zitierhelfer12.html https://shayan2401.github.io/zitierhelfer-word
-node quelle/tests/christandl.test.mjs docs/taskpane.html   # 49 Christandl-Beispiele wörtlich
+node quelle/tests/azr.test.mjs docs/taskpane.html          # 49 AZR-Beispiele wörtlich
 node quelle/tests/zitate.test.mjs docs/taskpane.html       # Sollwerte aller Quellenarten
 node quelle/tests/erkennung.test.mjs docs/taskpane.html    # nur lokal, braucht lesedaten/
 node quelle/tests/ki.test.mjs docs/taskpane.html           # nur lokal, braucht lesedaten/

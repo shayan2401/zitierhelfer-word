@@ -55,7 +55,7 @@ assert.ok(ohneNull.befunde.some(b => /führende Null/.test(b)) && !ohneNull.befu
 assert.equal(finde("OGH 2 Ob 999/19x").stufe, "fehler");
 assert.equal(finde("Rabl, NZ 2020, 1 (5)").stufe, "ok", "Folgezitat erkannt");
 let welser = finde("Welser/Kletečka, Grundriss des bürgerlichen Rechts I, 15. Aufl. 2018, Rn. 33");
-assert.ok(welser.befunde.some(b => b.includes("Welser/Kletečka, Grundriss des bürgerlichen Rechts I15 (2018) Rz 33")), "Vorschlag nach Christandl");
+assert.ok(welser.befunde.some(b => b.includes("Welser/Kletečka, Grundriss des bürgerlichen Rechts I15 (2018) Rz 33")), "Vorschlag nach AZR");
 assert.ok(welser.befunde.some(b => /Rz/.test(b)) && welser.befunde.some(b => /Aufl/.test(b)));
 assert.equal(finde("EuGH C-558/16, Mahnkopf, ECLI:EU:C:2018:138").stufe, "ok");
 assert.ok(finde("OGH 2 Ob 55/15z iFamZ 2016/166 (Hofmann)"), "Gericht für zweites Zitat geerbt");
