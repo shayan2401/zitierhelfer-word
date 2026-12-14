@@ -10,7 +10,7 @@
   <ProviderName>Reza</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="et owl."/>
-  <Description DefaultValue="AZR-orientierte Zitate als Fußnote einfügen."/>
+  <Description DefaultValue="Zitate nach Christandl, Zitierweise Stand 2026, als Fußnote einfügen."/>
   <IconUrl DefaultValue="{ADRESSE}/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="{ADRESSE}/icon-64.png"/>
   <SupportUrl DefaultValue="{ADRESSE}/taskpane.html?v=130"/>

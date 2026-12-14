@@ -71,6 +71,12 @@ try {
   assert.deepEqual(await teilen("OGH 1 Ob 1/20a, 2 Ob 2/21b."),["OGH 1 Ob 1/20a","OGH 2 Ob 2/21b"]);
   assert.deepEqual(await teilen("RIS-Justiz RS1234567, zuletzt OGH 26.6.2007, 1 Ob 60/07s."),["RIS-Justiz RS1234567","OGH 26.6.2007, 1 Ob 60/07s"]);
   assert.deepEqual(await teilen("Rabl, NZ 2020, 1 (5)."),["Rabl, NZ 2020, 1 (5)"]);
+  assert.deepEqual(await teilen("VfGH 1.10.2020, G 1/2020, V 2/2020."),["VfGH 1.10.2020, G 1/2020, V 2/2020"]);
+  assert.deepEqual(await p.evaluate(()=>["OGH 26.6.2007, 1 Ob 60/07s Rz 5","OGH 1 Ob 60/07s Pkt 3.2"].map(z=>{const e=zitatEntscheidungLesen(z);return [e.w.fundstellen,e.rest]})),[["", " Rz 5"],["", " Pkt 3.2"]]);
+  await p.click("#tab0");await p.selectOption("#art","onlinekommentar");await p.click("#beispiel");await p.fill("#feld-stand","01.02.2020");await p.click("#erstellen");
+  assert.match(await p.innerText("#erst"),/Stand 1\.2\.2020,/);
+  await p.selectOption("#art","entscheidung");await p.click("#beispiel");await p.fill("#feld-zahl","2Ob143/19x");await p.click("#erstellen");
+  assert.match(await p.innerText("#erst"),/^OGH 2 Ob 143\/19x SZ/);
   assert.deepEqual(await teilen("RIS-Justiz RS1234567; RS7654321, zuletzt OGH 1 Ob 60/07s."),["RIS-Justiz RS1234567","RIS-Justiz RS7654321","OGH 1 Ob 60/07s"]);
   const [eu,a,b] = await p.evaluate(()=>dokumentPruefen(["EuGH C-558/16, Mahnkopf, ECLI:EU:C:2018:138, Rn 2.","OGH 1.1.2020, 1 Ob 1/20a.","OGH 2.1.2020, 1 Ob 1/20a."]));
   assert.equal(eu.ris?.text,"ECLI:EU:C:2018:138");

@@ -10,7 +10,7 @@
   <ProviderName>Reza</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="et owl."/>
-  <Description DefaultValue="AZR-orientierte Zitate als Fußnote einfügen."/>
+  <Description DefaultValue="Zitate nach Christandl, Zitierweise Stand 2026, als Fußnote einfügen."/>
   <IconUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/icon-64.png"/>
   <SupportUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html?v=130"/>

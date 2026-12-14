@@ -626,7 +626,7 @@ License: GPL-2+
 <button id="tab3">Verzeichnisse</button>
 </nav></header>
 <main id="capture">
-<details id="standard"><summary>AZR-orientiert　ⓘ</summary>
+<details id="standard"><summary>Nach Christandl　ⓘ</summary>
 <a href="https://static.uni-graz.at/fileadmin/_files/_rewi_sites/_zivilrecht/Mitarbeiter/Christandl/Dokumente/Zitierweise_Stand_2026.pdf" target="_blank" rel="noopener noreferrer">Zitierleitfaden der Universität Graz öffnen</a></details>
 
 
@@ -3897,6 +3897,9 @@ function zitatErstellen() {
       w[feld] = datumKurz(w[feld].replace(/\s/g, ""));
     }
   }
+  // Datum ohne führende Null auch bei Stand und Abruf; „2Ob143/19x“ wird „2 Ob 143/19x“
+  for (const feld of ["stand","abruf"]) if (w[feld] && datumGueltig(w[feld])) w[feld] = datumKurz(w[feld].replace(/\s/g, ""));
+  if (w.zahl && ["entscheidung","ris"].includes(element("art").value)) w.zahl = zahlSchreiben(w.zahl);
   // Sonderregeln der einzelnen Quellenart
   let fehler = art.pruefe ? art.pruefe(w) : "";
   if (fehler !== "") {
@@ -4319,7 +4322,8 @@ function zitateTeilen(text) {
     t = t.trim().replace(/^RS(?=\d{7}\b)/, "RIS-Justiz RS");
     if (!GERICHTE_RE.test(t.trim().replace(EINLEITUNG, "")) && !/^RIS-Justiz/.test(t.trim().replace(EINLEITUNG, ""))) return [t];
     return t.replace(weitere, ";").replace(weitereZahl, (m, i, v) =>
-      /\d{1,2}\.\d{1,2}\.\d{4}$/.test(v.slice(0, i)) ? m : ";").split(";").map(x => x.replace(/^RS(?=\d{7})/, "RIS-Justiz RS"));
+      // verbundene VfGH-Verfahren („G 1/2020, V 2/2020“) sind eine Entscheidung
+      /\d{1,2}\.\d{1,2}\.\d{4}$/.test(v.slice(0, i)) || /\b[GVEBWU] \d+\/\d{4}$/.test(v.slice(0, i)) && /^,\s*[GVEBWU]\s+\d/.test(v.slice(i)) ? m : ";").split(";").map(x => x.replace(/^RS(?=\d{7})/, "RIS-Justiz RS"));
   }).map(function (teil) {
     teil = teil.trim().replace(EINLEITUNG, "");
     let g = teil.match(GERICHTE_RE);
@@ -4331,7 +4335,7 @@ function zitateTeilen(text) {
   }).filter(t => t !== "");
 }
 
-// Formregeln, die für jedes Zitat gelten (AZR/Christandl)
+// Formregeln, die für jedes Zitat gelten (Christandl)
 function formPruefen(z) {
   let b = [];
   let null0 = z.match(/\b0\d\.\d{1,2}\.\d{4}\b|\b\d{1,2}\.0\d\.\d{4}\b/);
@@ -4346,11 +4350,12 @@ function formPruefen(z) {
 
 // „OGH 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93“ oder „OGH 26.6.2007, 1 Ob 60/07s“
 function zitatEntscheidungLesen(z) {
-  let m = z.match(new RegExp("^(" + GERICHT_TEIL + ") (?:(\\d{1,2}\\.\\d{1,2}\\.\\d{4}),? )?(" + GZ.source + ")[ ,]*(.*)$", "u"));
+  let m = z.match(new RegExp("^(" + GERICHT_TEIL + ") (?:(\\d{1,2}\\.\\d{1,2}\\.\\d{4}),? )?(" + GZ.source + ")([ ,]*)(.*)$", "u"));
   if (!m) return null;
-  // „ua“ oder eine weitere Zahl mit Beistrich sind keine Fundstellen
-  if (/^(?:ua|uva)$/.test(m[4]) || new RegExp("^(?:" + GZ.source + ")", "u").test(m[4])) m[4] = "";
-  return { art: "entscheidung", w: { gericht: m[1], datum: m[2] || "", zahl: m[3], fundstellen: m[4].split(/\s*=\s*/).filter(f => f).join("\n") } };
+  // „ua“, eine weitere Zahl (verbundene Verfahren) oder eine Stelle wie „Rz 5“ sind keine Fundstellen; sie bleiben als Rest erhalten
+  let rest = "";
+  if (/^(?:ua|uva)$/.test(m[5]) || new RegExp("^(?:" + GZ.source + ")", "u").test(m[5]) || /^(?:Rz|Rn|Pkt|Punkt|Abs|S)\.? ?\d/.test(m[5])) { rest = m[4] + m[5]; m[5] = ""; }
+  return { art: "entscheidung", rest, w: { gericht: m[1], datum: m[2] || "", zahl: m[3], fundstellen: m[5].split(/\s*=\s*/).filter(f => f).join("\n") } };
 }
 
 const ohneTags = html => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -4470,8 +4475,8 @@ async function zitatPruefen(z, ki) {
     if (ARTEN.entscheidung.warne(e.w)) p.befunde.push(ARTEN.entscheidung.warne(e.w));
     await risPruefen(e, p);
     if (ohneDatum) { p.stufe = "fehler"; p.befunde.push("Unveröffentlicht: mit Datum zitieren, " + (e.w.datum ? "laut RIS „" + e.w.gericht + " " + e.w.datum + ", " + e.w.zahl + "“." : "zB „OGH 26.6.2007, 1 Ob 60/07s“.")); }
-    let soll = ohneTags(ARTEN.entscheidung.erst({ ...e.w, datum: e.w.fundstellen ? "" : e.w.datum }));
-    if ((e.w.fundstellen || e.w.datum) && !ohneDatum && !gleich(soll, z)) p.befunde.push("AZR-orientiert: " + soll);
+    let soll = ohneTags(ARTEN.entscheidung.erst({ ...e.w, zahl: zahlSchreiben(e.w.zahl), datum: e.w.fundstellen ? "" : e.w.datum })) + (e.rest || "");
+    if ((e.w.fundstellen || e.w.datum) && !ohneDatum && !gleich(soll, z)) p.befunde.push("Nach Christandl: " + soll);
     p.quelle = e;
   } else if (ki && ki.art === "entscheidung" && ki.w.zahl && RIS_APP[(ki.w.gericht || "").split(" ")[0]]) {
     // Von der KI zerlegt, aber geprüft wird wie jede Entscheidung: über RIS
@@ -4485,7 +4490,7 @@ async function zitatPruefen(z, ki) {
     let a = ARTEN[ki.art];
     if (a.warne && a.warne(ki.w)) p.befunde.push(a.warne(ki.w));
     let erst = ohneTags(a.erst(ki.w)), folge = a.folge ? ohneTags(a.folge(ki.w)) : "";
-    if (!gleich(erst, z) && !gleich(folge, z)) p.befunde.push("AZR-orientiert (KI-Vorschlag, bitte prüfen): " + (folge && z.length < erst.length * 0.7 ? folge : erst));
+    if (!gleich(erst, z) && !gleich(folge, z)) p.befunde.push("Nach Christandl (KI-Vorschlag, bitte prüfen): " + (folge && z.length < erst.length * 0.7 ? folge : erst));
     p.befunde.push("Existenz nicht geprüft (Literatur).");
     p.quelle = ki;
   } else {
