@@ -1,0 +1,9 @@
+[
+ {"id": "lexis-ogh", "lines": ["Lexis 360", "OGH 03.07.2025, 6 Ob 113/24x", "Entscheidungstext"], "expect": {"art": "entscheidung", "gericht": "OGH", "zahl": "6 Ob 113/24x", "datum": "3.7.2025", "fundstellen": "", "erst": "OGH 3.7.2025, 6 Ob 113/24x"}},
+ {"id": "zak-artikel", "lines": ["Lexis 360", "Muster, Die Haftung im Test, Zak 2025/123, 81"], "expect": {"art": "aufsatz", "autor": "Muster", "titel": "Die Haftung im Test", "zeitschrift": "Zak", "jahr": "2025", "anfang": "81", "erst": "<i>Muster</i>, Die Haftung im Test, Zak 2025, 81", "folge": "<i>Muster</i>, Zak 2025, 81"}},
+ {"id": "zak-heft", "lines": ["Zak 2025 Heft 4", "Inhaltsverzeichnis", "Muster, Die Haftung im Test, Zak 2025/123, 81", "Test, Gewährleistung, Zak 2025/124, 84"], "expect": {"art": "heft", "beitraege": "2"}},
+ {"id": "ris", "lines": ["Gericht", "OGH", "Geschäftszahl", "2Ob143/19x", "Entscheidungsdatum", "01.04.2020"], "expect": {"art": "entscheidung", "zahl": "2 Ob 143/19x", "gericht": "OGH", "datum": "1.4.2020"}},
+ {"id": "briefing", "title": "Test - Übersicht", "lines": ["Lexis Briefings Zivilrecht", "Text · Beispiel · März 2025"], "expect": {"art": "stichwort", "autor": "Beispiel", "stand": "März 2025"}},
+ {"id": "dateiname", "filename": "Muster, Haftung, NZ 2020, 17.pdf", "lines": ["Beitrag"], "expect": {"art": "aufsatz", "autor": "Muster", "zeitschrift": "NZ", "anfang": "17"}},
+ {"id": "etikett", "lines": ["Verfasst von: Berger", "Werktitel: Das Eigentum", "Druckjahr: 2024"], "expect": {"art": "buch", "autor": "Berger", "titel": "Das Eigentum", "jahr": "2024"}}
+]

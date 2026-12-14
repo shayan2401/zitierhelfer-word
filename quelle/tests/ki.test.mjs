@@ -14,20 +14,22 @@ let zitat = e => ohne(Z.ARTEN[e.art].erst(e.w));
 
 // Welche Dateien gehen an die KI?
 let ordner = path.join(hier, "lesedaten");
-if (!fs.existsSync(ordner)) { console.log("Übersprungen: Ordner lesedaten/ fehlt (geschützte Volltexte, nur lokal, nicht im Repo)."); process.exit(0); }
-let dateien = fs.readdirSync(ordner).filter(f => f.endsWith(".json")).sort().map(f => JSON.parse(fs.readFileSync(path.join(ordner, f), "utf8")));
+const vorhanden = fs.existsSync(ordner);
+if (!vorhanden) console.log("Ohne private Lesedaten laufen die KI-Tests mit synthetischem Text.");
+let dateien = vorhanden ? fs.readdirSync(ordner).filter(f => f.endsWith(".json")).sort().map(f => JSON.parse(fs.readFileSync(path.join(ordner, f), "utf8"))) : [];
 let unsicher = dateien.filter(d => Z.kiNoetig(Z.dateiDeuten(d)));
 let erkannt = dateien.length - dateien.filter(d => !Z.dateiDeuten(d)).length;
 console.log("Regeln: " + erkannt + " von " + dateien.length + " erkannt; an die KI gingen " + unsicher.length + " (nichts erkannt oder nur Dateiname).");
 
+const probe = unsicher[0] || { dateiname:"Probe.pdf", titel:"Test", seiten:[[{text:"Test ".repeat(5000)}]] };
 // Anfrage: jede Quellenart wählbar, jedes Feld verlangt, Text begrenzt
-let anfrage = Z.kiAnfrage(unsicher[0]);
+let anfrage = Z.kiAnfrage(probe);
 let schema = anfrage.output_config.format.schema;
 assert.deepEqual([...schema.properties.art.enum], [...Object.keys(Z.ARTEN), "keine"]);
 assert.equal(schema.properties.felder.required.length, Object.keys(schema.properties.felder.properties).length);
 assert.ok(anfrage.messages[0].content.length < 16000);
 assert.equal(anfrage.model, "claude-sonnet-5-5");
-assert.equal(Z.kiAnfrage(unsicher[0], "claude-opus-5-5").model, "claude-opus-5-5");
+assert.equal(Z.kiAnfrage(probe, "claude-opus-5-5").model, "claude-opus-5-5");
 
 // Antwort deuten: nur Felder der gewählten Art, „keine“ und Unsinn ergeben null
 let leer = Object.fromEntries(schema.properties.felder.required.map(n => [n, ""]));
@@ -48,7 +50,7 @@ k.netz = async (adresse, o) => {
   return antwort(200, { stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" },
     { type: "text", text: JSON.stringify({ art: "entscheidung", unsicher: [], felder: { ...leer, gericht: "OGH", zahl: "6 Ob 113/24x", datum: "3.7.2025" } }) }] });
 };
-let r = await Z.kiErkennen(unsicher[0], "test");
+let r = await Z.kiErkennen(probe, "test");
 assert.equal(zitat(r), "OGH 3.7.2025, 6 Ob 113/24x");
 assert.equal(r.modell, "claude-sonnet-5-5");
 
@@ -66,24 +68,24 @@ for (let [fall, eskaliert] of [[entsch("Zak 2020/40"), false], [entsch("SZ 33/12
   [{ art: "keine", unsicher: [], felder: leer }, false]]) {
   modelle = [];
   rufe(fall, entsch("SSt 1/1"));
-  let e2 = await Z.kiErkennen(unsicher[0], "test");
+  let e2 = await Z.kiErkennen(probe, "test");
   assert.deepEqual(modelle, eskaliert ? ["claude-sonnet-5-5", "claude-opus-5-5"] : ["claude-sonnet-5-5"], JSON.stringify(fall));
   if (eskaliert) assert.equal(e2.w.fundstellen + e2.modell, "SSt 1/1claude-opus-5-5");
 }
 // Scheitert Opus, bleibt das Sonnet-Ergebnis mit Hinweis
 k.netz = async (adresse, o) => JSON.parse(o.body).model === "claude-opus-5-5" ? antwort(529, { error: { message: "Overloaded" } })
   : antwort(200, { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(entsch("SZ 33/12")) }] });
-let e3 = await Z.kiErkennen(unsicher[0], "test");
+let e3 = await Z.kiErkennen(probe, "test");
 assert.equal(e3.w.fundstellen, "SZ 33/12");
 assert.ok(e3.offen.some(o => /Overloaded/.test(o[1])));
 k.netz = async () => antwort(401, { error: { message: "invalid x-api-key" } });
-await assert.rejects(Z.kiErkennen(unsicher[0], "x"), /API-Schlüssel stimmt nicht/);
+await assert.rejects(Z.kiErkennen(probe, "x"), /API-Schlüssel stimmt nicht/);
 k.netz = async () => antwort(200, { stop_reason: "max_tokens", content: [] });
-await assert.rejects(Z.kiErkennen(unsicher[0], "x"), /nicht fertig/);
+await assert.rejects(Z.kiErkennen(probe, "x"), /nicht fertig/);
 k.netz = async () => ({ ok: false, status: 502, json: async () => { throw new SyntaxError("<html>"); } });
-await assert.rejects(Z.kiErkennen(unsicher[0], "x"), /Fehler 502/);
+await assert.rejects(Z.kiErkennen(probe, "x"), /Fehler 502/);
 k.netz = async () => antwort(200, { stop_reason: "end_turn", content: [] });
-await assert.rejects(Z.kiErkennen(unsicher[0], "x"), /keine Angaben/);
+await assert.rejects(Z.kiErkennen(probe, "x"), /keine Angaben/);
 assert.deepEqual([...schema.properties.felder.properties.gk.enum], ["nein", "ja", ""]);
 console.log("KI-Erkennung: alle Prüfungen bestanden.");
 

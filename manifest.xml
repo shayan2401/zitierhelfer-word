@@ -6,19 +6,19 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>ccda1daf-95ce-4830-a666-f3b0fed0ca36</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.3.0.0</Version>
   <ProviderName>Reza</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
-  <DisplayName DefaultValue="Zitierhelfer"/>
-  <Description DefaultValue="Zitate nach Christandl, Zitierweise Stand 2026, als Fußnote einfügen."/>
+  <DisplayName DefaultValue="et owl."/>
+  <Description DefaultValue="AZR-orientierte Zitate als Fußnote einfügen."/>
   <IconUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/icon-64.png"/>
-  <SupportUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html"/>
+  <SupportUrl DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html?v=130"/>
   <Hosts>
     <Host Name="Document"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html"/>
+    <SourceLocation DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html?v=130"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -63,13 +63,13 @@
         <bt:Image id="Icon.80" DefaultValue="https://shayan2401.github.io/zitierhelfer-word/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Seitenleiste" DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html"/>
+        <bt:Url id="Seitenleiste" DefaultValue="https://shayan2401.github.io/zitierhelfer-word/taskpane.html?v=130"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="Zitierhelfer.Name" DefaultValue="Zitierhelfer"/>
+        <bt:String id="Zitierhelfer.Name" DefaultValue="et owl."/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="Zitierhelfer.Tipp" DefaultValue="Öffnet den Zitierhelfer in der Seitenleiste."/>
+        <bt:String id="Zitierhelfer.Tipp" DefaultValue="Öffnet et owl. in der Seitenleiste."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

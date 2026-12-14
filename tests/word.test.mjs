@@ -3,7 +3,7 @@
 // PLAYWRIGHT=<Pfad zu playwright/index.mjs>, falls nicht lokal installiert
 const { chromium } = await import(process.env.PLAYWRIGHT || "playwright");
 import assert from "node:assert/strict";
-import path from "node:path";
+
 
 // Nachgebautes Office.js: merkt sich, was in Word landen würde
 const FALSCHES_OFFICE = `
@@ -15,8 +15,8 @@ window.Word = { run: async f => f({ sync: async () => {}, document: { getSelecti
   paragraphs: { getLast: () => absatz() } }) } }) };
 window.Office = { HostType: { Word: "Word" }, context: { requirements: { isSetSupported: () => true } }, onReady: f => setTimeout(() => f({ host: "Word" })) };`;
 
-let seite = "file://" + path.resolve(path.dirname(new URL(import.meta.url).pathname), "../docs/taskpane.html");
-let browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+let seite = new URL("../docs/taskpane.html",import.meta.url).href;
+let browser = await chromium.launch({ executablePath: process.env.CHROME });
 let p = await browser.newPage();
 let fehler = [];
 p.on("pageerror", e => fehler.push(e.message));
@@ -26,7 +26,8 @@ await p.evaluate(() => localStorage.clear());
 
 // Kommentar-Beispiel: Erstzitat mit Kursiv und hochgestellter Auflage
 await p.selectOption("#art", "kommentar");
-await p.click("#beispiel");
+if(!await p.isVisible("#beispiel"))await p.click("#extras summary");
+  await p.click("#beispiel");
 await p.click("#erstellen");
 let erwartet = await p.textContent("#erst");
 await p.click("[data-fussnote=erst]");
@@ -42,7 +43,7 @@ assert.ok(/\.$/.test(erwartet), "Fußnote endet mit Punkt");
 
 // Verzeichnis ins Dokument
 await p.click("#sammeln");
-await p.click("[data-indokument=literatur]");
+await p.click("#tab3");await p.click("[data-indokument=literatur]");
 word = await p.evaluate(() => WORD);
 assert.equal(word.absaetze.length, 1);
 assert.ok(word.absaetze[0].length > 0, "Verzeichniseintrag geschrieben");

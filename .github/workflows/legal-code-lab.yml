@@ -1,0 +1,59 @@
+name: Legal Code Lab
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --test lab/lab.test.mjs
+      - run: node lab/run.mjs --strict
+      - run: node lab/browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legal-code-lab
+          path: |
+            lab/out/index.html
+            lab/out/woche.md
+            lab/out/vorschlag.patch
+          retention-days: 14
+  word-simulation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 pngjs@7.0.0
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: node bauen.mjs quelle/zitierhelfer12.html https://shayan2401.github.io/zitierhelfer-word
+      - run: git diff --exit-code -- docs/taskpane.html manifest.xml
+      - run: node tests/word.test.mjs
+      - run: node tests/kompatibel.test.mjs
+      - run: node tests/dateien.test.mjs
+      - if: runner.os == 'Windows'
+        run: node tests/kompatibel.test.mjs
+        env:
+          ENGINES: msedge,chrome
