@@ -28,7 +28,7 @@ function copy(dir){
 }
 function suites(dir) {
   const tests=[['bauen.mjs',htmlPath,'https://shayan2401.github.io/zitierhelfer-word'],
-    ...['christandl','zitate','ki'].map(n=>['quelle/tests/'+n+'.test.mjs','docs/taskpane.html']),
+    ...['azr','zitate','ki'].map(n=>['quelle/tests/'+n+'.test.mjs','docs/taskpane.html']),
     ...['zitierstil','bestand','import','word','oberflaeche','quellen'].map(n=>['tests/'+n+'.test.mjs'])];
   if(fs.existsSync(dir+'/quelle/tests/lesedaten')&&fs.existsSync(dir+'/quelle/tests/erkennung-soll.json'))
     tests.push(['quelle/tests/erkennung.test.mjs','docs/taskpane.html']);

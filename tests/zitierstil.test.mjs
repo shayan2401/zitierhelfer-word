@@ -22,5 +22,5 @@ for (const datum of ["01.12.2015","1. 12. 2015","1.12.2015"]) {
   assert.equal(teile.length,1);
   assert.equal(Z.zitatEntscheidungLesen(teile[0]).w.zahl,"6 Ob 179/14p");
 }
-assert.match(Z.kiAnfrage({seiten:[]}).system,/Christandl/);
-console.log("Christandl-Rückumstellung bestanden");
+assert.match(Z.kiAnfrage({seiten:[]}).system,/AZR/);
+console.log("AZR-Zitierstil bestanden");

@@ -43,7 +43,7 @@ return `<tr data-group="${r.control?'control':''} ${r.private?'local':''} ${!(a|
 <details open><summary>Verbesserungsvorschläge</summary>
 ${h.plans.map(p=>'<b>'+esc(p.model)+'</b> · '+esc(p.plan.join(' + ')||'Kein Vorschlag')+' · '+(p.gain||0)+' verbessert · '+euro(p.eur||0)+'<p>'+esc(p.note)+'</p>').join('')}</details>
 <details><summary>Wochenbericht</summary><p>${summary}</p>${week.slice().reverse().map(r=>date(r.date)+' · '+count(r.baseline)+' bestanden · '+euro(r.cost)+'<br>').join('')}</details>
-<footer>Christandl 2026 · Quellstand ${h.source.slice(0,12)} · Word simuliert · keine Prüfung in Safari</footer>
+<footer>AZR 2026 · Quellstand ${h.source.slice(0,12)} · Word simuliert · keine Prüfung in Safari</footer>
 <script>
 const q=document.querySelector('#q'),f=document.querySelector('#f');
 q.oninput=f.onchange=()=>document.querySelectorAll('tbody tr[data-group]').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase())||!r.dataset.group.includes(f.value));

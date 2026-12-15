@@ -1,5 +1,5 @@
-// Prüft jedes Beispiel aus „Zitierweise Stand 2026“ (Christandl) wörtlich.
-// Aufruf:  node christandl.test.mjs ../zitierhelfer11.html
+// Prüft jedes Beispiel aus „Zitierweise Stand 2026“ (AZR) wörtlich.
+// Aufruf:  node azr.test.mjs ../zitierhelfer11.html
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -20,8 +20,8 @@ const FAELLE = [
     "Pfurtscheller in Schwimann/Neumayr (Hrsg), ABGB Taschenkommentar5 (2020) § 260 ABGB Rz 2", "Pfurtscheller in Schwimann/Neumayr, ABGB TaKom5 § 260 ABGB Rz 2"],
   ["kbb", { autor: "Musger", hrsg: "P. Bydlinski/Perner/Spitzer", auflage: "7", jahr: "2023", stelle: "§ 725 ABGB Rz 1" },
     "Musger in P. Bydlinski/Perner/Spitzer (Hrsg), Kommentar zum ABGB7 (2023) § 725 ABGB Rz 1", "Musger in KBB7 § 725 ABGB Rz 1"],
-  ["klang", { autor: "Christandl", hrsg: "Fenyves/Kerschner/Vonkilch", auflage: "3", band: "§§ 647-755", jahr: "2021", stelle: "§ 745 ABGB Rz 40" },
-    "Christandl in Fenyves/Kerschner/Vonkilch (Hrsg), Großkommentar zum ABGB – Klang-Kommentar3 – §§ 647-755 (2021) § 745 ABGB Rz 40", "Christandl in Fenyves/Kerschner/Vonkilch, ABGB3 (Klang) § 745 ABGB Rz 40"],
+  ["klang", { autor: "Mustermann", hrsg: "Fenyves/Kerschner/Vonkilch", auflage: "3", band: "§§ 647-755", jahr: "2021", stelle: "§ 745 ABGB Rz 40" },
+    "Mustermann in Fenyves/Kerschner/Vonkilch (Hrsg), Großkommentar zum ABGB – Klang-Kommentar3 – §§ 647-755 (2021) § 745 ABGB Rz 40", "Mustermann in Fenyves/Kerschner/Vonkilch, ABGB3 (Klang) § 745 ABGB Rz 40"],
   ["onlinekommentar", { autor: "Mondel/Knechtel", hrsg: "Kletečka/Schauer", titel: "ABGB-ON", auflage: "1.04", stelle: "§ 552 ABGB Rz 3", stand: "1.2.2020", datenbank: "rdb.at" },
     "Mondel/Knechtel in Kletečka/Schauer (Hrsg), ABGB-ON1.04 § 552 ABGB Rz 3 (Stand 1.2.2020, rdb.at)", "Mondel/Knechtel in Kletečka/Schauer, ABGB-ON1.04 § 552 ABGB Rz 3"],
   ["onlinekommentar", { autor: "Mondel/Knechtel", hrsg: "Kletečka/Schauer", titel: "ABGB-ON", auflage: "1.04", stelle: "§ 552 Rz 3", stand: "1.2.2020", datenbank: "rdb.at" },
@@ -62,7 +62,7 @@ const FAELLE = [
   ["mehrere", { gericht: "OGH", liste: "2 Ob 145/18i NZ 2019/70\n2 Ob 55/15z iFamZ 2016/166 (Hofmann)" }, "OGH 2 Ob 145/18i NZ 2019/70; 2 Ob 55/15z iFamZ 2016/166 (Hofmann)", null],
   ["ris", { rs: "RS0010271", ursprung: "", gericht: "", zahl: "", fundstellen: "", datum: "" }, "RIS-Justiz RS0010271", null],
   ["ris", { rs: "RS0061119", ursprung: "", gericht: "OGH", zahl: "14 Os 108/08a", fundstellen: "EvBl 2008/174\nSSt 2008/48", datum: "" },
-    // Abweichung gewollt: SSt ist amtliche Sammlung und steht vorne (Vorgabe Reza, Christandl Regel 2 d)
+    // Abweichung gewollt: SSt ist amtliche Sammlung und steht vorne (Vorgabe Reza, AZR Regel 2 d)
     "RIS-Justiz RS0061119, zuletzt OGH 14 Os 108/08a SSt 2008/48 = EvBl 2008/174", null],
   ["ris", { rs: "RS0006682\nRS0008000", ursprung: "", gericht: "", zahl: "", fundstellen: "", datum: "" }, "RIS-Justiz RS0006682; RS0008000", null],
   ["entscheidung", { gericht: "OGH", zahl: "2 Ob 143/19x", fundstellen: "Zak 2020/40\nNZ 2020/4 (Welser)\nSZ 2019/115\nEvBl 2020/93 (Kietaibl)", datum: "" },
@@ -75,7 +75,7 @@ const FAELLE = [
   ["egmr", { datum: "3.11.2011", gk: "ja", zahl: "57813/00", parteien: "S.H. ua/Österreich", fundstellen: "EF-Z 2012/7 (Bernat)\nZak 2011/726" },
     "EGMR 3.11.2011 (GK), 57813/00, S.H. ua/Österreich, EF-Z 2012/7 (Bernat) = Zak 2011/726", null],
   ["eugh", { zahl: "C-558/16", name: "Mahnkopf", ecli: "ECLI:EU:C:2018:138", fundstellen: "JEV 2018/8 (Rudolf)" }, "EuGH C-558/16, Mahnkopf, ECLI:EU:C:2018:138, JEV 2018/8 (Rudolf)", null],
-  // Leitfaden Auer-Mayer/Marhold/Kovacs: Beispiele, die mit Christandl übereinstimmen
+  // Leitfaden Auer-Mayer/Marhold/Kovacs: Beispiele, die mit AZR übereinstimmen
   ["entscheidung", { gericht: "OGH", zahl: "9 ObA 87/18m", fundstellen: "Arb 13.540", datum: "" }, "OGH 9 ObA 87/18m Arb 13.540", null],
   ["entscheidung", { gericht: "OGH", zahl: "9 ObA 87/18m", fundstellen: "", datum: "27.9.2018" }, "OGH 27.9.2018, 9 ObA 87/18m", null],
   ["entscheidung", { gericht: "OGH", zahl: "9 ObA 19/18m", fundstellen: "ZAS 2019, 323 (Pfalz)", datum: "" }, "OGH 9 ObA 19/18m ZAS 2019, 323 (Pfalz)", null],
@@ -165,5 +165,5 @@ for (let [art, w, erst, folge] of FAELLE) {
     if (istFolge !== folge) fehler.push(art + " Folgezitat\n  soll: " + folge + "\n  ist:  " + istFolge);
   }
 }
-console.log(fehler.length === 0 ? "Christandl: alle " + FAELLE.length + " Beispiele wörtlich gleich." : fehler.join("\n"));
+console.log(fehler.length === 0 ? "AZR: alle " + FAELLE.length + " Beispiele wörtlich gleich." : fehler.join("\n"));
 process.exit(fehler.length ? 1 : 0);

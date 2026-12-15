@@ -41,7 +41,7 @@ Z.setzeSammlung(sammlung);
 ist.literaturverzeichnis = Z.literaturverzeichnis().map(e => e.html);
 ist.judikaturverzeichnis = Z.judikaturverzeichnis().map(e => e.html);
 
-// 1. Wörtliche Beispiele aus „Zitierweise Stand 2026“ (Christandl)
+// 1. Wörtliche Beispiele aus „Zitierweise Stand 2026“ (AZR)
 let ohneHtml = t => t.replace(/<[^>]+>/g, "");
 let leitfaden = [
   ["kommentar", "folge", "Nemeth/Niedermayr in Schwimann/Kodek, ABGB IV5 § 781 ABGB Rz 4"],
