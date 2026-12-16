@@ -5,3 +5,9 @@ node_modules/
 
 /lab/local/
 /lab/out/
+
+.DS_Store
+Thumbs.db
+*.docx
+*.docm
+.env.*

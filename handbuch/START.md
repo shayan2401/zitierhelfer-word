@@ -1,3 +1,5 @@
+> Historische Beispiele. Aktuelle Anleitung in [ANLEITUNG.md](ANLEITUNG.md), neue Prüfabläufe in [RECHERCHE.md](RECHERCHE.md).
+
 # et owl. · Testbeispiele · siehe ANLEITUNG.md für die Installation
 
 **Schnellstart** — quelle/zitierhelfer12.html im Browser öffnen. Die Beispielquellen unten sind erfunden. Jeweils einen Block in „Text einfügen“ einsetzen und importieren. Die 25 bestehenden Kategorien sind erhalten.
@@ -22,7 +24,7 @@ Die Auswahl übernimmt einen Beitrag. Bei Verzeichnissen ohne Autor, Titel oder 
 
 „Herkunft der Angaben“ zeigt Texttreffer auf Seiten. Das ist keine fachliche Bestätigung. ISBN-Prüfziffern werden lokal geprüft. Der manuelle Onlineabgleich überträgt die ausgewählte Geschäftszahl an RIS bzw. die DOI an Crossref. Anfragen können durch den Browser oder die Gegenstelle eingeschränkt sein. Keine Massennutzung ohne Klärung der Bedingungen.
 
-Die letzten drei ausgelesenen Dateien bis je 30 MB werden innerhalb der Sitzung im Speicher wiederverwendet. Neuladen leert diesen Cache. Die Quellensammlung und die bisherige optionale Claude-Konfiguration sind davon unabhängig. Die Claude-Funktion kann bei hinterlegtem Schlüssel automatisch Text übertragen. Für rein lokale Tests das Schlüsselfeld leer lassen und keinen Onlineabgleich starten.
+Die letzten drei ausgelesenen Dateien bis je 30 MB werden innerhalb der Sitzung im Speicher wiederverwendet. Neuladen leert diesen Cache. Die optionale KI wird pro Sitzung eingerichtet. Details zu Anbieterwahl und Freigabe stehen in ANLEITUNG.md.
 
 **Optionales OpenAI** — Node.js 24 und OPENAI_API_KEY als Umgebungsvariable auf dem eigenen Rechner. Im Projektordner mit node lab/server.mjs starten und http://127.0.0.1:3737 öffnen. Nur dort erscheint der OpenAI-Knopf. Nach Bestätigung werden bis zu 6.200 Zeichen des eingegebenen Texts oder des letzten Imports übertragen. Nur freigegebene Quellen verwenden. Die Auswahl der Textzeilen ist begrenzt. Antworten werden auf wörtliche Belege geprüft. Modell und Preise stehen in lab/openai.mjs. Kostenbuch und lokale Grenzen teilen sich Lab und Server. Es handelt sich um Schätzungen pro Installation. Keine öffentliche Bereitstellung dieses lokalen Servers.
 

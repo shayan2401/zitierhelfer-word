@@ -1,0 +1,96 @@
+/* Entwurf 02. Das 390-px-Raster verwendet 26 px Satzspiegel je Seite. */
+:root{color-scheme:light;--papier:#faf9f5;--flaeche:#efede6;--sekundaer:#484640;--linie:#cdc9c0;--blau:#151411}
+body{--text:#151411;--linie:#cdc9c0;--rand:#79776f;padding-inline:clamp(12px,6.667vw,26px);padding-top:0;font:16px/1.375 var(--ui);font-synthesis:none}
+*,*:before,*:after{box-sizing:border-box}
+header{padding-top:8px}
+.brand{padding:0 2px;gap:11px}
+.brand img{width:37px;height:37px;opacity:.65}
+.brand h1{letter-spacing:0}
+.brand h1+p{margin:0;color:var(--text);letter-spacing:0}
+nav{margin:12px 0 9px}
+nav button{font:400 clamp(11px,4.1vw,16px)/21px var(--ui);letter-spacing:0;padding:5px 0 8px;white-space:nowrap;margin:0}
+nav button[aria-current=page]{font-weight:700;border-bottom:3px solid currentColor}
+.panel{padding-top:23px}
+.panel>h2,.split h2,#papier h2,#recherche h2{font:700 25px/31px var(--ui);letter-spacing:0;margin:0 0 20px}
+#recherche h2{margin:23px 0 26px}
+#checkPane h3,#reihenfolge h3{font:700 18px/24px var(--ui);margin:24px 0 17px}
+#checkPane .linie{border-top:1px solid var(--linie);padding-top:22px}
+#pruefer,#recherche,#settings,#verzeichnisse{font:16px/22px var(--ui)}
+#dienstInfo,#recherche .grau,#pruefer .grau,.quellLink .grau,#settings .grau,#ablageDok p,#pruefer .befund,#kiBox p,#hinweis,.leer,#modusInfo,#standard summary,#einrichten,#freigabe{font:16px/22px var(--ui);color:var(--sekundaer)}
+#standard summary{padding:0}
+#modusZeile{flex-wrap:wrap}
+#modusInfo{flex:1 1 155px}
+#standard[open]{flex-basis:100%}
+#zitierwahl{margin-top:16px}
+#ablage{padding:24px 5px 16px}
+#ablage button{font:16px/22px var(--ui);margin:7px 30px 0 0}
+#checkPane button,#settings button,#verzeichnisse button,#listActions button,#ablageDok button,#verzeichnisse .knoepfe button,.split button{font:16px/22px var(--ui);text-decoration:underline;text-underline-offset:3px;background:none;border:0;border-radius:0;padding:5px 0;margin:10px 14px 0 0;min-height:34px;text-align:left}
+#checkPane button:last-child,#settings button:last-child,#verzeichnisse button:last-child,.split button{margin-right:0}
+#checkPane button:hover:enabled,#settings button:hover:enabled,#verzeichnisse button:hover:enabled,.aktionen button:hover:enabled{background:var(--flaeche)}
+#checkPane button.haupt,#pruefer #prueferStart,#freigabe #sendenKI{display:block;width:100%;margin:24px 0 0;min-height:44px;background:var(--text);color:var(--papier);text-decoration:none;font:700 17px/22px var(--ui);text-align:center;padding:11px 8px;border:0;border-radius:0}
+#checkPane button.haupt:hover:enabled,#pruefer #prueferStart:hover:enabled,#freigabe #sendenKI:hover:enabled{background:var(--sekundaer)}
+#prueferMeldung{font-weight:700;margin:18px 0}
+#prueferMeldung:empty{margin:0}
+#prueferListe article.pruefung,#prueferListe article{border:0;border-top:1px solid var(--linie);padding:17px 0 15px}
+#prueferListe article:last-child{border-bottom:1px solid var(--linie)}
+#checkPane .paar,#checkPane .aktionen{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#checkPane .paar strong{font:700 18px/24px var(--ui)}
+#checkPane .paar span{overflow-wrap:anywhere}
+#checkPane .aktionen button{margin:12px 0 0}
+#checkPane .werk,#verzeichnisse .eintrag .text{font:20px/25px var(--book);margin:14px 0 15px}
+#checkPane .werk i{font-style:italic}
+#checkPane .befund{margin:6px 0}
+#checkPane .pruefung a{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;margin:9px 0;text-underline-offset:3px}
+#checkPane #protokollAnsehen,#prueferVerzeichnis{display:block;margin-top:18px}
+#checkPane #ketten{font:16px/22px var(--ui);margin-top:16px}
+#recherche .zurueck{margin:0}
+#recherche .paar{border-top:1px solid var(--linie);padding:10px 0}
+#recherche .paar strong{font-size:16px}
+#recherche .summe{font-weight:700;margin:4px 0}
+#recherche label,#settings label{font:16px/22px var(--ui);margin:24px 0 8px}
+#recherche .haken,#kiBox label:has(input){display:flex;align-items:center;gap:11px;margin:12px 0;min-height:32px}
+#recherche .haken input,#kiBox input[type=checkbox]{appearance:none;display:inline-block;flex:0 0 16px;width:16px;min-height:16px;height:16px;border:1px solid var(--text);border-radius:0;margin:0;padding:0;cursor:pointer;background:var(--papier)}
+#recherche .haken input:checked,#kiBox input[type=checkbox]:checked{background:var(--text)}
+#recherche .haken input:checked:after,#kiBox input[type=checkbox]:checked:after{content:"";display:block;width:6px;height:10px;border:solid var(--papier);border-width:0 2px 2px 0;transform:translate(4px,1px) rotate(45deg)}
+#recherche input:not([type=checkbox]),#recherche select,#settings input:not([type=checkbox]),#settings select,#suche,#privatSuche,#art{font:17px/23px var(--ui);height:39px;border-radius:0;padding:6px 10px}
+#recherche select{appearance:none;padding-right:36px;background:var(--feld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23151411'/%3E%3C/svg%3E") right 14px center no-repeat}
+#recherche select+.grau{margin:23px 0}
+#recherche .rstatus,#settings .rstatus{font-size:16px;margin-top:16px}
+#settings>details>summary,#ablageDok details>summary{list-style:none;padding:11px;background:var(--flaeche);font:700 16px/21px var(--ui)}
+#settings>details>summary:before,#ablageDok details>summary:before{content:"+  "}
+#settings>details[open]>summary:before,#ablageDok details[open]>summary:before{content:"–  "}
+#settings>details{margin:13px 0 0}
+#reihenfolge ol{padding:0;margin:18px 0;border-bottom:1px solid var(--linie)}
+#reihenfolge li{display:grid;grid-template-columns:30px minmax(0,1fr) 46px 46px;align-items:center;min-height:45px;border-top:1px solid var(--linie)}
+#reihenfolge li button{position:relative;width:44px;height:44px;margin:0;padding:0}
+#reihenfolge li button:after,#reihenfolge li button:before{content:"";position:absolute;left:21px;top:14px;width:1.6px;height:16px;background:currentColor}
+#reihenfolge li button:before{background:none;width:9px;height:9px;left:17px;top:14px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(-45deg)}
+#reihenfolge li button.ab:before{top:20px;transform:rotate(135deg)}
+#verzeichnisse .quellLink button{margin:12px 22px 0 0}
+#verzeichnisse .quellLink p{margin:6px 0}
+#verzeichnisse .eintrag .text{margin:4px 0 0}
+#verzeichnisse .knoepfe button{margin:0}
+#verzeichnisse .knoepfe{gap:4px 14px}
+#lists .indexrow{font:18px/26px var(--ui);min-height:58px;border-top:1px solid var(--linie);border-bottom:0}
+#lists .indexrow[aria-pressed=true]{font-weight:700}
+#lists #abbrPick{border-bottom:1px solid var(--linie)}
+#papier .strich:before{display:none}
+#papier .strich{border-left:3px solid var(--text);padding-left:14px}
+#papier .probe{font:19px/24px var(--book);text-indent:0;padding:0}
+#fortschritt{appearance:none;display:block;width:100%;height:4px;background:var(--linie);border:none;accent-color:var(--text);margin-bottom:20px}
+#fortschritt::-webkit-progress-bar{background:var(--linie)}
+#fortschritt::-webkit-progress-value{background:var(--text)}
+#fortschritt::-moz-progress-bar{background:var(--text)}
+@media(max-width:359px){
+ body{padding-inline:12px}
+ nav button{font-size:clamp(10px,4.05vw,14px)}
+ #checkPane .aktionen button{margin-top:4px}
+ #reihenfolge li{grid-template-columns:22px minmax(0,1fr) 44px 44px}
+ #ablage button{margin-right:12px}
+}
+@media(max-width:260px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:14px}}
+@media(forced-colors:active){
+ #recherche .haken input,#kiBox input[type=checkbox],#recherche select{appearance:auto}
+ #zitierwahl input:checked+span{outline:2px solid Highlight}
+ #checkPane button.haupt{border:1px solid ButtonText}
+}

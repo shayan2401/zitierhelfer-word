@@ -6,19 +6,19 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>ccda1daf-95ce-4830-a666-f3b0fed0ca36</Id>
-  <Version>1.3.0.0</Version>
+  <Version>1.8.0.0</Version>
   <ProviderName>Reza</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="et owl."/>
   <Description DefaultValue="Zitate nach AZR (Stand 2026) als Fußnote einfügen."/>
-  <IconUrl DefaultValue="{ADRESSE}/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="{ADRESSE}/icon-64.png"/>
-  <SupportUrl DefaultValue="{ADRESSE}/taskpane.html?v=130"/>
+  <IconUrl DefaultValue="{ADRESSE}/icon-32.png?v=180"/>
+  <HighResolutionIconUrl DefaultValue="{ADRESSE}/icon-64.png?v=180"/>
+  <SupportUrl DefaultValue="{ADRESSE}/taskpane.html?v=180"/>
   <Hosts>
     <Host Name="Document"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="{ADRESSE}/taskpane.html?v=130"/>
+    <SourceLocation DefaultValue="{ADRESSE}/taskpane.html?v=180"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -58,12 +58,12 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="{ADRESSE}/icon-16.png"/>
-        <bt:Image id="Icon.32" DefaultValue="{ADRESSE}/icon-32.png"/>
-        <bt:Image id="Icon.80" DefaultValue="{ADRESSE}/icon-80.png"/>
+        <bt:Image id="Icon.16" DefaultValue="{ADRESSE}/icon-16.png?v=180"/>
+        <bt:Image id="Icon.32" DefaultValue="{ADRESSE}/icon-32.png?v=180"/>
+        <bt:Image id="Icon.80" DefaultValue="{ADRESSE}/icon-80.png?v=180"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Seitenleiste" DefaultValue="{ADRESSE}/taskpane.html?v=130"/>
+        <bt:Url id="Seitenleiste" DefaultValue="{ADRESSE}/taskpane.html?v=180"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Zitierhelfer.Name" DefaultValue="et owl."/>
