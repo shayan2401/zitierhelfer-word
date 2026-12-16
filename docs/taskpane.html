@@ -2791,6 +2791,13 @@ async function bildLesen(datei) {
   stift.drawImage(bild, 0, 0, leinwand.width, leinwand.height);
   bild.close();
   let stuecke = await bildStuecke(leinwand, "4");
+  // Bei leerer Spaltenerkennung einen zusammenhängenden Textblock versuchen.
+  // PNG ohne Skalierung direkt lesen, um eine zweite Canvas-Konvertierung zu vermeiden.
+  if (!stuecke.some(w => w.text.trim())) {
+    const eingabe = faktor === 1 && datei.type === "image/png"
+      ? new Uint8Array(await datei.arrayBuffer()) : leinwand;
+    stuecke = await bildStuecke(eingabe, "6");
+  }
   let alleZeilen = zuZeilen(stuecke);
   return { dateiname: datei.name || "", titel: "", seiten: [alleZeilen], zeilen: alleZeilen, stuecke: stuecke, ausBild: true };
 }
