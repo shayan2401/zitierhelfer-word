@@ -50,9 +50,33 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit firefox
       - run: node bauen.mjs quelle/zitierhelfer12.html https://shayan2401.github.io/zitierhelfer-word
       - run: git diff --exit-code -- docs/taskpane.html manifest.xml
+      - run: node tests/zitierwahl.test.mjs
+      - run: node tests/recherche.test.mjs
+      - run: node tests/design.test.mjs
+      - if: runner.os == 'Windows'
+        run: node tests/design.test.mjs
+        env:
+          ENGINES: msedge,chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-${{ matrix.os }}
+          path: lab/out/design/*.png
+          retention-days: 14
       - run: node tests/word.test.mjs
+      - run: node tests/speicher.test.mjs chromium
+      - run: node tests/speicher.test.mjs webkit
+      - run: node tests/speicher.test.mjs firefox
+      - run: node tests/ketten.test.mjs
       - run: node tests/kompatibel.test.mjs
       - run: node tests/dateien.test.mjs
+      - run: node tests/provider.test.mjs
+      - run: node tests/provider.test.mjs
+        env:
+          PROVIDER_BROWSER: webkit
+      - run: node tests/provider.test.mjs
+        env:
+          PROVIDER_BROWSER: firefox
       - if: runner.os == 'Windows'
         run: node tests/kompatibel.test.mjs
         env:

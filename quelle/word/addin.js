@@ -19,15 +19,32 @@ function stueckeSchreiben(ziel, teile) {
 
 async function alsFussnote(knopf) {
   let teile = stuecke(element(knopf.dataset.fussnote));
+  const q = aktuellesZitat;
+  let eingefuegt=false;
   await inWord(knopf, async kontext => {
+    if(q?.w.autor && ARTEN[q.art].folge && kontext.document.body?.footnotes){
+      const box=element("rat");
+      let text="";
+      try { text=await ratLesen(kontext,q); } catch(_) { box.hidden=true; }
+      if(q!==aktuellesZitat) throw Error("Zitat geändert. Bitte nochmals wählen.");
+      if(text){
+        const neu=box.hidden||box.textContent!==text;
+        box.textContent=text;box.hidden=false;
+        if(neu && text.startsWith(knopf.dataset.fussnote==="erst"?"Folgezitat":"Erstzitat")) throw Error("Empfehlung aktualisiert. Zum Bestätigen nochmals klicken.");
+      }
+    }
     let fussnote = kontext.document.getSelection().insertFootnote("");
     stueckeSchreiben(fussnote.body.paragraphs.getLast(), teile);
+    await kontext.sync(); eingefuegt=true;
   }, "Fußnote eingefügt");
+  if(eingefuegt && mappe.aktiv && q && ["Judikatur","Literatur"].includes(ARTEN[q.art].gruppe)) dokumentErgaenzen(eintraegeAus(q));
+  empfehlungPlanen();
 }
 
 // Ein Absatz pro Eintrag, Leerzeile zwischen den Gerichten (wie beim Kopieren)
 async function verzeichnisEinfuegen(knopf, eintraege) {
   if (eintraege.length === 0) return;
+  if(mappe.aktiv) return registerEinsetzen(knopf);
   let hilfe = document.createElement("div");
   await inWord(knopf, async kontext => {
     let absatz = kontext.document.getSelection().paragraphs.getLast();
@@ -92,6 +109,7 @@ function wordVerbinden() {
       knopf.addEventListener("click", () => verzeichnisEinfuegen(knopf, knopf.dataset.indokument === "literatur" ? literaturverzeichnis() : judikaturverzeichnis()));
     }
     prueferVerbinden(fussnoten);
+    dokumentStart();
   }
   try {
     if (typeof Office === "undefined" || typeof Office.onReady !== "function") return fehlt();

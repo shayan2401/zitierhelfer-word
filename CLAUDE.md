@@ -1,3 +1,5 @@
+> Aktueller Einstieg für 1.8 siehe [README](README.md) und [Recherche](handbuch/RECHERCHE.md). Die älteren Hinweise zu KI und Freigabe sind historisch.
+
 # Zitierhelfer: Übergabe für die Weiterarbeit
 
 Zitate für österreichische juristische Arbeiten nach **AZR („Zitierweise Stand 2026“, Uni Graz)**, als Webseite und als Word-Add-in. Sprache im Code, in Kommentaren und in der Oberfläche: Deutsch.
@@ -22,11 +24,11 @@ Es gilt AZR. Der Standard heißt in Code, Oberfläche, Tests und Texten immer �
 ```
 quelle/zitierhelfer12.html   Der Zitierhelfer: eine Datei, läuft offline im Browser
   Abschnitte 1–8   Zitierregeln (ARTEN), Verzeichnisse, RDB/RIS/PDF-Erkennung
-  Abschnitt 8b     KI-Erkennung (Claude API) als Rückfall: kiNoetig, kiErkennen, kiAnfrage
+  Abschnitt 8b     Alte Claude-Helfer für Regressionstests. Aktive KI über anfordern, pruefeKI und vorschlagKI.
   Abschnitt 9      Seite bedienen
   Eingebettet      pdf.js und tesseract.js (gepackt, Apache 2.0). Nicht anfassen.
-addin.js       Abschnitt 10: Word-Knöpfe (Fußnote einfügen, Verzeichnis ins Dokument)
-pruefer.js     Abschnitt 11: Zitat-Prüfer (Fußnoten lesen, Regeln, RIS-Abgleich, Protokoll)
+quelle/word/addin.js       Abschnitt 10: Word-Knöpfe (Fußnote einfügen, Verzeichnis ins Dokument)
+quelle/word/pruefer.js     Abschnitt 11: Zitat-Prüfer (Fußnoten lesen, Regeln, RIS-Abgleich, Protokoll)
 bauen.mjs      baut docs/taskpane.html = Zitierhelfer + 10 + 11, und manifest.xml
 docs/          wird über GitHub Pages ausgeliefert: https://shayan2401.github.io/zitierhelfer-word/
 manifest.vorlage.xml   Office-Manifest (XML, Mac/Windows/Web), Adresse wird eingesetzt
@@ -34,7 +36,7 @@ tests/         Tests der Word-Teile (Playwright, Word und KI nachgebaut)
 quelle/tests/  Tests der Zitierregeln (Node, ohne Browser)
 ```
 
-Die Zitierregeln werden nur im Zitierhelfer gepflegt. Das Add-in übernimmt sie beim Bauen unverändert. Eine neue Version baust du mit `node bauen.mjs quelle/zitierhelfer13.html <adresse>`. `bauen.mjs` bricht ab, wenn eine Ankerstelle fehlt oder ein Name aus 10/11 eine Funktion des Zitierhelfers überdecken würde.
+Die Zitierregeln werden nur im Zitierhelfer gepflegt. Das Add-in übernimmt sie beim Bauen unverändert. Eine neue Version baust du mit `node bauen.mjs quelle/zitierhelfer12.html <adresse>`. `bauen.mjs` bricht ab, wenn eine Ankerstelle fehlt oder ein Name aus 10/11 eine Funktion des Zitierhelfers überdecken würde.
 
 ## Produktvorgaben (Reza)
 
@@ -58,12 +60,12 @@ PLAYWRIGHT=<pfad>/playwright/index.mjs node tests/word.test.mjs
 PLAYWRIGHT=<pfad>/playwright/index.mjs node tests/pruefer.test.mjs   # fragt RIS live ab
 ```
 
-Nach einer Änderung `docs/` committen und pushen, dann aktualisiert GitHub Pages die Seitenleiste. In Word ist nichts zu tun, außer `manifest.xml` hat sich geändert. Wie man das Add-in in Word lädt, steht in `ANLEITUNG.md`.
+Nach einer Änderung `docs/` committen und pushen, dann aktualisiert GitHub Pages die Seitenleiste. In Word ist nichts zu tun, außer `manifest.xml` hat sich geändert. Wie man das Add-in in Word lädt, steht in `handbuch/ANLEITUNG.md`.
 
 ## Schnittstellen nach außen
 
 - **RIS:** `https://data.bka.gv.at/ris/api/v2.6/Judikatur?Applikation=Justiz|Vfgh|Vwgh&Geschaeftszahl=…` oder `&Rechtssatznummer=RS…`. Die Schnittstelle erlaubt CORS (`*`). Treffer sind meist Rechtssätze. Datum und „Veröff:“ einer Entscheidung stehen in `Entscheidungstexte.item[]`, VfSlg/VwSlg in `Sammlungsnummer`.
-- **Claude API:** direkt aus dem Browser (`anthropic-dangerous-direct-browser-access`). Der Schlüssel liegt nur lokal in `localStorage["zitierhelfer-claude-schluessel"]`.
+- KI ab 1.4 nur mit Sitzungsschlüssel und Freigabe. Siehe handbuch/ANLEITUNG.md und tests/provider.test.mjs.
 - **CSP:** `bauen.mjs` erlaubt nur `appsforoffice.microsoft.com` (Office.js) sowie `data.bka.gv.at` und `eur-lex.europa.eu`. `api.anthropic.com` kommt aus der CSP des Zitierhelfers.
 
 ## Stand (13.12.2026)
@@ -77,4 +79,4 @@ Nach einer Änderung `docs/` committen und pushen, dann aktualisiert GitHub Page
 - **EUR-Lex** prüft einfache C- und T-Urteile über CELEX und ECLI-Metadaten. Bei blockierten oder nicht eindeutigen Antworten manuell nachsehen. Keine automatische Bestätigung von Beschlüssen oder verbundenen Verfahren.
 - Kommalisten, mehrere RS-Nummern und „zuletzt“ werden getrennt geprüft. Die Zugehörigkeit zur Entscheidungskette und die zeitliche Reihenfolge sind gesondert zu prüfen.
 - Word für Mac, Windows und Web mit echten Dokumenten erneut testen. Die Playwright-Tests simulieren Office.js. Bei Bedarf CHROME und PLAYWRIGHT als Pfade setzen.
-- `kiSenden` liegt gemeinsam in Abschnitt 8b. Prüfungen deduplizieren identische KI-Eingaben und verarbeiten bis zu vier Datenbankabfragen parallel. Nur kurze eindeutige Formkorrekturen werden zum Einsetzen angeboten.
+- Im Prüfmodus verwendet kiZerlegen bis zu zwölf neue Zitate je Freigabe und Prüflauf.

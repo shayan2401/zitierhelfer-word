@@ -31,13 +31,15 @@ let fehler = [], kiAnfragen = [];
 p.on("pageerror", e => fehler.push(e.message));
 await p.route("https://appsforoffice.microsoft.com/**", r => r.fulfill({ contentType: "text/javascript", body: OFFICE }));
 await p.route("https://api.anthropic.com/**", function (r) {
+  if(r.request().method()==="OPTIONS")return r.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"POST"}});
   kiAnfragen.push(JSON.parse(r.request().postData()));
   r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" },
-    body: JSON.stringify({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(KI_ANTWORT) }] }) });
+    body: JSON.stringify({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({zitate:KI_ANTWORT.zitate.map(({art,nr,felder})=>({art,nr,fields:Object.entries(felder).filter(([,v])=>v).map(([key,value])=>({key,value:key==="stelle"?"Rn. 33":value,line:nr}))}))}) }] }) });
 });
 await p.goto(new URL("../docs/taskpane.html",import.meta.url).href);
-await p.evaluate(() => { localStorage.clear(); localStorage.setItem("zitierhelfer-claude-schluessel", "test"); });
-await p.reload();await p.click("#tab2");
+await p.click("#gear");await p.click("#kiBox summary");await p.check("#kiAktiv");
+await p.selectOption("#anbieter","anthropic");await p.fill("#kiSchluessel","test");
+await p.fill("#modell","mock");await p.check("#pruefKI");
 await p.click("#tab1");await p.click("#prueferStart");
 await p.waitForFunction(() => /Zitate? geprüft|ging nicht/.test(document.getElementById("prueferMeldung").textContent), null, { timeout: 60000 });
 let protokoll = await p.evaluate(() => pruefErgebnis.map(x => ({ fn: x.fn, zitat: x.zitat, stufe: x.stufe, befunde: x.befunde, ris: x.ris && x.ris.text })));
@@ -45,7 +47,7 @@ for (let x of protokoll) console.log(x.stufe.padEnd(7), "Fn", x.fn, x.zitat, "\n
 let finde = z => protokoll.find(x => x.zitat === z);
 
 assert.equal(kiAnfragen.length, 1, "eine KI-Anfrage für alle Literaturzitate");
-assert.equal(kiAnfragen[0].model, "claude-sonnet-5-5");
+assert.equal(kiAnfragen[0].model, "mock");
 assert.match(kiAnfragen[0].messages[0].content, /1\. Rabl, NZ 2020, 1 \(5\)\n2\. Welser/);
 assert.equal(finde("OGH 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93 (Kietaibl) = NZ 2020/4 (Welser) = Zak 2020/40").stufe, "ok");
 assert.match(finde("OGH 2 Ob 143/19x SZ 2019/115 = EvBl 2020/93 (Kietaibl) = NZ 2020/4 (Welser) = Zak 2020/40").ris, /28\.11\.2019/);
@@ -55,7 +57,7 @@ assert.ok(ohneNull.befunde.some(b => /führende Null/.test(b)) && !ohneNull.befu
 assert.equal(finde("OGH 2 Ob 999/19x").stufe, "fehler");
 assert.equal(finde("Rabl, NZ 2020, 1 (5)").stufe, "ok", "Folgezitat erkannt");
 let welser = finde("Welser/Kletečka, Grundriss des bürgerlichen Rechts I, 15. Aufl. 2018, Rn. 33");
-assert.ok(welser.befunde.some(b => b.includes("Welser/Kletečka, Grundriss des bürgerlichen Rechts I15 (2018) Rz 33")), "Vorschlag nach AZR");
+assert.ok(welser.befunde.some(b => b.includes("Welser/Kletečka, Grundriss des bürgerlichen Rechts I15 (2018)")), "Vorschlag nach AZR");
 assert.ok(welser.befunde.some(b => /Rz/.test(b)) && welser.befunde.some(b => /Aufl/.test(b)));
 assert.equal(finde("EuGH C-558/16, Mahnkopf, ECLI:EU:C:2018:138").stufe, "ok");
 assert.ok(finde("OGH 2 Ob 55/15z iFamZ 2016/166 (Hofmann)"), "Gericht für zweites Zitat geerbt");

@@ -63,15 +63,26 @@ const alsListe = x => x === undefined ? [] : Array.isArray(x) ? x : [x];
 
 let risKette=Promise.resolve(), risZeit=0;
 let risSpeicher = new Map();   // dieselbe Zahl nur einmal abfragen
+function abfrageSignal(ms){
+  const limit=zeitgrenze(ms);
+  const signal=typeof Recherche==="undefined"?null:Recherche.lauf?.signal;
+  if(!signal)return limit;
+  if(AbortSignal.any)return AbortSignal.any([signal,limit]);
+  const c=new AbortController();
+  for(const s of [signal,limit])s.addEventListener("abort",()=>c.abort(),{once:true});
+  return c.signal;
+}
 function risSuchen(gericht, zahl, rs) {
+  const signal=typeof Recherche==="undefined"?null:Recherche.lauf?.signal;
   let schluessel = gericht + "|" + zahl.replace(/\s/g, "") + "|" + (rs || "");
   if (!risSpeicher.has(schluessel)) {
     const next=risKette.then(async()=>{
       if(Date.now()<risZeit)await new Promise(r=>setTimeout(r,risZeit-Date.now()));
+      if(signal?.aborted)throw Error("Abgebrochen");
       risZeit=Date.now()+2050;
       return risAbfragen(gericht,zahl,rs);
     });
-    risKette=next.catch(()=>risSpeicher.delete(schluessel));
+    risKette=next.catch(()=>{if(risSpeicher.get(schluessel)===next)risSpeicher.delete(schluessel);});
     risSpeicher.set(schluessel,next);
   }
   return risSpeicher.get(schluessel);
@@ -80,7 +91,7 @@ function risSuchen(gericht, zahl, rs) {
 async function risAbfragen(gericht, zahl, rs) {
   let app = rs ? "Justiz" : RIS_APP[gericht.split(" ")[0]];
   let frage = rs ? "Rechtssatznummer=" + encodeURIComponent(rs) : "Geschaeftszahl=" + encodeURIComponent(zahl);
-  let antwort = await fetch(RIS + "?Applikation=" + app + "&" + frage, { signal: zeitgrenze(10000) });
+  let antwort = await fetch(RIS + "?Applikation=" + app + "&" + frage, { signal: abfrageSignal(10000) });
   if (!antwort.ok) throw new Error("RIS antwortet nicht (" + antwort.status + ")");
   let r = (await antwort.json()).OgdSearchResult;
   if (r.Error) throw new Error("RIS: " + JSON.stringify(r.Error));
@@ -111,7 +122,7 @@ async function risPruefen(e, p) {
   try {
     treffer = await risSuchen(e.w.gericht, e.w.zahl);
   } catch (fehler) {
-    p.befunde.push(fehler.message + ": Existenz nicht geprüft.");
+    p.ausfall="RIS";p.befunde.push("RIS ist derzeit nicht erreichbar. Die Existenz bleibt ungeprüft.");
     return;
   }
   if (treffer.length === 0) {
@@ -151,8 +162,9 @@ async function zitatPruefen(z, ki) {
     p.befunde.push("Rechtssatznummer muss aus RS und sieben Ziffern bestehen.");
   } else if (rs) {
     let t = await risSuchen("", "", rs[1]).catch(() => null);
+    if(!t)p.ausfall="RIS";
     if (t && t.length) p.ris = { text: "RIS-Justiz " + rs[1], url: t[0].DokumentUrl };
-    else { p.stufe = t ? "fehler" : "ok"; p.befunde.push(t ? "Rechtssatz in RIS nicht gefunden." : "RIS antwortet nicht: Existenz nicht geprüft."); }
+    else { p.stufe = t ? "fehler" : "ok"; p.befunde.push(t ? "Rechtssatz in RIS nicht gefunden." : "RIS ist derzeit nicht erreichbar. Die Existenz bleibt ungeprüft."); }
   } else if (eugh) {
     if (!/F-\d+\/\d+|C-\d+\/\d+|T-\d+\/\d+/.test(z)) p.befunde.push("Rechtssache (C-…/…) fehlt.");
     if (!/ECLI:EU:[CTF]:\d{4}:\d+/.test(z)) { p.stufe = "fehler"; p.befunde.push("ECLI fehlt oder ist falsch geformt (ECLI:EU:C:Jahr:Nummer)."); }
@@ -192,60 +204,57 @@ async function zitatPruefen(z, ki) {
     p.befunde.push("Existenz nicht geprüft (Literatur).");
     p.quelle = ki;
   } else {
-    p.befunde.push("Nur Formregeln geprüft." + (gespeicherterSchluessel() ? "" : " Für die KI-Erkennung einen API-Schlüssel eintragen."));
+    p.befunde.push("Form geprüft. Die Fundstelle ist noch offen.");
   }
-  if (p.stufe === "ok" && p.befunde.some(b => !/Existenz nicht geprüft|^Nur Formregeln/.test(b))) p.stufe = "hinweis";
+  if (p.stufe === "ok" && p.befunde.some(b => !/Existenz nicht geprüft|^Form geprüft/.test(b))) p.stufe = "hinweis";
   if (p.stufe === "fehler" && p.befunde.some(b => /nicht gefunden/.test(b))) p.quelle = null;   // nicht ins Verzeichnis
   return p;
 }
 
-// Alle Zitate, die die Regeln nicht selbst lesen, in einer Anfrage zerlegen (günstig: Sonnet, schwierige einzeln mit Opus)
+// Unklare Zitate nur nach ausdrücklicher Freigabe gemeinsam prüfen.
 async function kiZerlegen(zitate, schluessel) {
-  if (zitate.length === 0 || !schluessel) return [];
-  let vorlage = kiAnfrage({ dateiname: "", titel: "", seiten: [] });
-  let eins = vorlage.output_config.format.schema;
-  let anfrage = modell => ({ ...vorlage, model: modell,
-    system: vorlage.system.replace(/welche Quelle ein Dokument ist[^.]*\./, "welche Quelle einzelne Zitate aus Fußnoten bezeichnen, und zerlegst sie in Felder.")
-      .replace(/Die zitierte Seite oder Randzahl kennst du nicht[^.]*\./, "Übernimm auch die zitierte Seite, Randzahl oder Stelle.")
-      .replace(/Ist das Dokument keine[^.]*\./, "Ist ein Text keine Quellenangabe, wähle „keine“."),
-    output_config: { ...vorlage.output_config, format: { type: "json_schema", schema: { type: "object", additionalProperties: false, required: ["zitate"],
-      properties: { zitate: { type: "array", items: { ...eins, required: [...eins.required, "nr"], properties: { ...eins.properties, nr: { type: "integer" } } } } } } } } });
-  let ergebnisse = [];
-  // In Paketen zu 15, damit die Antwort nie abgeschnitten wird; „nr“ ordnet jede Antwort ihrem Zitat zu
-  for (let start = 0; start < zitate.length; start += 15) {
-    let paket = zitate.slice(start, start + 15);
-    let antwort = await kiSenden({ ...anfrage(KI.modell), messages: [{ role: "user", content: "Zerlege jedes Zitat, eines pro Eintrag, mit seiner Nummer in „nr“:\n"
-      + paket.map((z, i) => (start + i + 1) + ". " + z).join("\n") }] }, schluessel);
-    for (let a of antwort.zitate) if (a.nr > start && a.nr <= start + paket.length) ergebnisse[a.nr - 1] = { ...a, modell: KI.modell };
+  if (!schluessel || !zitate.length || !element("pruefKI").checked) return [];
+  const k=konfiguration(),ergebnisse=[];
+  // Die Freigabe gilt für die aktuelle Sitzung. Länge und Kosten begrenzen.
+  const paket=zitate.slice(0,12).map(t=>t.slice(0,500));
+  const result=await anfordern(k,{
+    system:auftrag()+' Für diese Liste liefere {"zitate":[{"nr":1,"art":"aufsatz","fields":[{"key":"autor","value":"Muster","line":1}]}]}. nr und line entsprechen beide der Nummer des Zitats.',
+    text:paket.map((z,i)=>(i+1)+". "+z).join("\n")
+  });
+  if(!Array.isArray(result.zitate))throw Error("Ungültige Zitatliste.");
+  for(const a of result.zitate){
+    if(!a||!Number.isInteger(a.nr)||a.nr<1||a.nr>paket.length||!Array.isArray(a.fields))continue;
+    const e=pruefeKI({...a,fields:a.fields.filter(f=>f&&f.line===a.nr)},paket.map(text=>({text})));
+    if(!e)continue;
+    const felder=ARTEN[e.art].felder;
+    if(felder.some(([key,,,frei])=>frei!=="frei"&&!e.w[key]))continue;
+    for(const [key] of felder)if(!e.w[key])e.w[key]="";
+    e.modell=k.model;
+    ergebnisse[a.nr-1]=e;
   }
-  // Opus nur für schwierige Fälle; geht das schief, bleibt das Sonnet-Ergebnis
-  for (let i = 0; i < zitate.length; i++) {
-    if (ergebnisse[i] && ergebnisse[i].art !== "keine" && kiSchwierig(ergebnisse[i])) {
-      try {
-        let stark = await kiSenden({ ...anfrage(KI.stark), messages: [{ role: "user", content: "Zerlege dieses Zitat, nr = 1:\n1. " + zitate[i] }] }, schluessel);
-        if (stark.zitate[0]) ergebnisse[i] = { ...stark.zitate[0], modell: KI.stark };
-      } catch (fehler) {
-        ergebnisse[i].zweitFehler = fehler.message;
-      }
-    }
-  }
-  return zitate.map((z, i) => ergebnisse[i] ? kiAntwortDeuten(ergebnisse[i]) : null);
+  return ergebnisse;
 }
 
 let pruefErgebnis = [];
 const literaturCache = new Map();
 
-async function dokumentPruefen(fussnoten) {
+async function dokumentPruefen(fussnoten,signal,fortschritt) {
   if(risSpeicher.size>500)risSpeicher.clear();
-  let liste = fussnoten.flatMap((text, i) => zitateTeilen(text).map(z => ({ fn: i + 1, z })));
+  let liste = fussnoten.flatMap((text, i) => zitateTeilen(text).map((z,j) => ({ fn: i + 1, pos:(i+1)+"."+j,z })));
+  let fertig=0;
+  fortschritt?.(0,liste.length);
   let selbst = z => /^(RIS-Justiz|EuG|EuGH|EuGöD) /.test(z) || zitatEntscheidungLesen(z);
   let fuerKi = [...new Set(liste.filter(x => !selbst(x.z)).map(x => x.z))];
   let ki = [], kiFehler = "";
   try {
-    const key=gespeicherterSchluessel();
+    const key=element("pruefKI").checked && gespeicherterSchluessel();
     if(!key||literaturCache.size>1000)literaturCache.clear();
     const neu=fuerKi.filter(z=>!literaturCache.has(z));
-    const daten=await kiZerlegen(neu,key);
+    const vorher=typeof laufendeKI==="undefined"?null:laufendeKI;
+    const anfrage=kiZerlegen(neu,key);
+    if(signal&&typeof Recherche!=="undefined"&&Recherche.lauf&&!vorher&&key&&neu.length)Recherche.lauf.ki=laufendeKI;
+    const daten=await anfrage;
+    if(key&&neu.length>12)kiFehler="KI-Limit erreicht. Nur die ersten zwölf neuen Zitate wurden übermittelt.";
     neu.forEach((z,i)=>{if(daten[i])literaturCache.set(z,daten[i])});
     ki=fuerKi.map(z=>literaturCache.get(z));
   } catch (fehler) {
@@ -255,14 +264,21 @@ async function dokumentPruefen(fussnoten) {
   const protokoll = new Array(liste.length);
   let index = 0;
   async function arbeiten() {
-    while (index < liste.length) {
+    while (!signal?.aborted && index < liste.length) {
       const i = index++, x = liste[i];
+      const dienst=/^Eu(?:G|GH|GöD) /.test(x.z)?"EUR-Lex":selbst(x.z)?"RIS":"";
+      if(dienst)fortschritt?.(fertig,liste.length,null,{i,fn:x.fn,z:x.z,dienst});
       const p = await zitatPruefen(x.z, zerlegt.get(x.z));
-      if (kiFehler && !selbst(x.z)) p.befunde.push(kiFehler);
-      protokoll[i] = { fn: x.fn, original: fussnoten[x.fn-1], ...p };
+      if (zerlegt.get(x.z) && !selbst(x.z)) p.befunde.push("KI-Zuordnung prüfen.");
+      if (kiFehler && !selbst(x.z) && !zerlegt.get(x.z)) p.befunde.push(kiFehler);
+      if(signal?.aborted)return;
+      protokoll[i] = { fn: x.fn, pos:x.pos, ki:zerlegt.get(x.z), original: fussnoten[x.fn-1], ...p };
+      fortschritt?.(++fertig,liste.length,protokoll[i],{i});
     }
   }
   await Promise.all(Array.from({length: Math.min(4, liste.length)}, arbeiten));
+  if(signal?.aborted)return [];
+  for(const p of protokoll)p.anfang=p.befunde.length;
   const daten = new Map();
   const schreibweisen = new Map();
   for (const p of protokoll) {
@@ -278,11 +294,12 @@ async function dokumentPruefen(fussnoten) {
     const id = w.gericht + w.zahl.replace(/\s/g, "");
     const datum = w.datum.replace(/\b0/g, "");
     const alt = daten.get(id);
-    if (alt && alt.datum !== datum) {
+    if (!p.geaendert && alt && alt.datum !== datum) {
       p.befunde.push("Abweichendes Datum für dieselbe Geschäftszahl in Fn " + alt.fn + " (" + alt.datum + ").");
       if (p.stufe === "ok") p.stufe = "hinweis";
     } else daten.set(id, { datum, fn: p.fn });
   }
+  for(const p of protokoll)p.zusatz=p.befunde.slice(p.anfang);
   return protokoll;
 }
 
@@ -291,16 +308,25 @@ function pruefStatus(p) {
 }
 
 function protokollZeigen(protokoll) {
-  let ziel = element("prueferListe");
+  const ziel=element("prueferListe");
   ziel.replaceChildren();
-  const titel = {ok:"Bestätigt",offen:"Offen",hinweis:"Hinweis",fehler:"Fehler"};
-  for (let p of protokoll) {
-    let zeile = document.createElement("div");
-    zeile.className = "pruefung " + pruefStatus(p);
-    let kopf = document.createElement("p");
-    kopf.textContent = titel[pruefStatus(p)] + " Fn " + p.fn + ": " + p.zitat;
-    zeile.append(kopf);
+  for(const p of protokoll){
+    const zeile=document.createElement("article");
+    zeile.className="pruefung";
+    const kopf=document.createElement("div"),fn=document.createElement("strong"),status=document.createElement("span");
+    kopf.className="paar";
+    fn.textContent="Fußnote "+p.fn;
+    status.textContent=Recherche.status(p);
+    status.className="grau";
+    kopf.append(fn,status);zeile.append(kopf);
+    const z=document.createElement("p");z.className="werk";
+    const autor=p.zitat.match(/^[^,]{1,50},/);
+    if(autor&&!p.ris&&!p.euLink&&!zitatEntscheidungLesen(p.zitat)){
+      const i=document.createElement("i");i.textContent=autor[0];z.append(i,p.zitat.slice(autor[0].length));
+    }else z.textContent=p.zitat;
+    zeile.append(z);
     for (let b of p.befunde) {
+      if(Recherche.stand(p)?.fund&&/^(Form geprüft|Existenz nicht geprüft)/.test(b))continue;
       let li = document.createElement("p");
       li.className = "befund";
       li.textContent = b;
@@ -308,7 +334,8 @@ function protokollZeigen(protokoll) {
     }
     if (p.ris || p.euLink) {
       let a = document.createElement("a");
-      a.href = p.euLink || p.ris.url;
+      const href=Recherche.url(p.euLink || p.ris.url);
+      if(href)a.href=href;
       a.rel = "noopener noreferrer";
       a.target = "_blank";
       a.textContent = p.euLink ? (p.ris ? "EUR-Lex · ECLI bestätigt" : "Auf EUR-Lex nachsehen") : "In RIS gefunden: " + p.ris.text;
@@ -326,7 +353,7 @@ function protokollZeigen(protokoll) {
       zeile.append(m);
     }
     const alt = (p.zitat.match(/\bRn\.?(?= *\d)|\b(?:Abs|Rz|lit|Art)\.(?= +\d)|\b(?:0\d\.\d{1,2}|\d{1,2}\.0\d)\.\d{4}\b/)||[])[0];
-    if (alt && !(alt.startsWith("Rn") && p.zitat.startsWith("Eu")) && p.original.split(alt).length === 2) {
+    if (!p.geaendert && alt && !(alt.startsWith("Rn") && p.zitat.startsWith("Eu")) && p.original.split(alt).length === 2) {
       const neu = alt.replace(/^Rn\.?$/, "Rz").replace(/\.$/, "").replace(/\b0(\d)/g, "$1");
       const taste = document.createElement("button");
       taste.textContent = "„" + alt + "“ durch „" + neu + "“ ersetzen";
@@ -335,34 +362,70 @@ function protokollZeigen(protokoll) {
       skip.textContent="Ignorieren";skip.onclick=()=>zeile.hidden=true;
       zeile.append(diffView(p.zitat,alt,neu),taste,skip);
     }
+    Recherche.aktionen(zeile,p);
     ziel.append(zeile);
   }
-  let n = s => protokoll.filter(p => pruefStatus(p) === s).length;
-  element("prueferMeldung").textContent = protokoll.length === 0 ? "Keine Fußnoten gefunden."
-    : protokoll.length + (protokoll.length === 1 ? " Zitat geprüft: " : " Zitate geprüft: ") + n("ok") + " bestätigt, " + n("offen") + " offen, " + n("hinweis") + " mit Hinweis, " + n("fehler") + " mit Fehler.";
-  element("prueferVerzeichnis").hidden = !protokoll.some(p => p.quelle);
-  element("prueferKopieren").hidden = protokoll.length === 0;
+  const n=protokoll.length;
+  const ok=protokoll.filter(p=>!p.geaendert&&(p.ris||Recherche.stand(p)?.fund)).length;
+  const fehler=protokoll.filter(p=>!p.geaendert&&p.stufe==="fehler").length;
+  element("prueferMeldung").textContent=n?n+(n===1?" Zitat geprüft":" Zitate geprüft")+" · "+ok+" bestätigt · "+(n-ok)+" offen"+(fehler?" · "+fehler+" mit Fehler":""):"Keine Fußnoten gefunden.";
+  element("prueferVerzeichnis").hidden=!protokoll.some(p=>p.quelle);
+  element("protokollAnsehen").hidden=!n;
 }
 
 async function prueferStarten(knopf) {
-  knopf.disabled = true;
-  pruefErgebnis = [];
-  protokollZeigen([]);
-  element("prueferMeldung").textContent = "Lese Fußnoten und frage RIS ab …";
-  try {
-    let texte = [];
-    await Word.run(async function (kontext) {
-      let fussnoten = kontext.document.body.footnotes;
-      fussnoten.load("items/body/text");
-      await kontext.sync();
-      texte = fussnoten.items.map(f => f.body.text);
-    });
-    pruefErgebnis = await dokumentPruefen(texte);
-    protokollZeigen(pruefErgebnis);
-  } catch (fehler) {
-    element("prueferMeldung").textContent = "Prüfung ging nicht: " + fehler.message;
+  const balken=element("fortschritt"), stop=element("abbruch"),msg=element("prueferMeldung");
+  const ctrl=Recherche.lauf=new AbortController();
+  element("ketten").hidden=true;
+  knopf.disabled=true;knopf.hidden=true;stop.hidden=false;
+  pruefErgebnis=[];protokollZeigen([]);
+  msg.textContent="Lese Fußnoten …";
+  const liste=element("prueferListe");
+  function ende(){
+    Recherche.lauf=null;stop.hidden=balken.hidden=true;knopf.disabled=knopf.hidden=false;
   }
-  knopf.disabled = false;
+  stop.onclick=()=>{
+    ctrl.abort();risSpeicher.clear();
+    if(ctrl.ki)ctrl.ki.abort();
+    for(const row of liste.querySelectorAll(".wartet"))row.remove();
+    msg.textContent="Prüfung abgebrochen. Nur abgeschlossene Ergebnisse sind sichtbar.";
+    ende();
+  };
+  try{
+    const texte=await Recherche.lesen();
+    if(ctrl.signal.aborted)return;
+    const offen=new Map();
+    const ergebnis=await dokumentPruefen(texte,ctrl.signal,(n,gesamt,p,x)=>{
+      if(ctrl.signal.aborted)return;
+      balken.hidden=false;balken.max=gesamt||1;balken.value=n;
+      msg.textContent="Prüfung läuft · "+n+" von "+gesamt+" Zitaten";
+      if(x?.dienst){
+        const row=document.createElement("article");
+        row.className="wartet";row.textContent="Fußnote "+x.fn+" · "+x.dienst+" wird abgefragt …";
+        const t=document.createElement("p");t.className="werk";t.textContent=x.z;
+        row.append(t);liste.append(row);offen.set(x.i,row);
+      }
+      if(p){
+        offen.get(x.i)?.remove();offen.delete(x.i);
+        const row=document.createElement("article");
+        row.textContent="Fußnote "+p.fn+" · "+Recherche.status(p);
+        const t=document.createElement("p");t.className="werk";t.textContent=p.zitat;
+        row.append(t);liste.append(row);
+      }
+    });
+    if(ctrl.signal.aborted)return;
+    await Recherche.signieren(ergebnis);
+    const neu=await Recherche.lesen();
+    if(ctrl.signal.aborted)return;
+    pruefErgebnis=ergebnis;
+    for(const p of ergebnis)p.werk=Recherche.zuordnung(p);
+    Recherche.fertig(texte);Recherche.markieren(neu);
+    protokollZeigen(ergebnis);
+    if(neu.length===texte.length&&neu.every((t,i)=>t===texte[i]))kettenZeigen(texte);
+    else msg.textContent="Dokument geändert. Bitte erneut prüfen.";
+    verzeichnisseZeigen();
+  }catch(e){if(!ctrl.signal.aborted)msg.textContent="Prüfung ging nicht: "+e.message;}
+  finally{if(Recherche.lauf===ctrl)ende();}
 }
 
 // Gefundene Quellen in die Sammlung übernehmen; daraus entstehen die Verzeichnisse
@@ -376,20 +439,14 @@ function prueferSammeln() {
   element("prueferMeldung").textContent = neu.length + " Quellen in die Verzeichnisse übernommen. Bitte dort prüfen.";
 }
 
-function protokollKopieren(knopf) {
-  let text = pruefErgebnis.map(p => "Fn " + p.fn + " [" + pruefStatus(p) + "] " + p.zitat + (p.befunde.length ? "\n  " + p.befunde.join("\n  ") : "")
-    + (p.euLink ? "\n  EUR-Lex: " + p.euLink : p.ris ? "\n  RIS: " + p.ris.text + " " + p.ris.url : "")).join("\n");
-  let html = "<pre>" + sicher(text) + "</pre>";
-  inZwischenablage(knopf, html, text);
-}
-
 function prueferVerbinden(geht) {
+    if (geht) ratVerbinden();
     element("pruefer").hidden = false;
     element("prueferStart").disabled = !geht;
     if (!geht) element("prueferMeldung").textContent = "Diese Word-Version kann Fußnoten nicht für Add-ins lesen. Bitte unten den Text manuell prüfen.";
     element("prueferStart").addEventListener("click", e => prueferStarten(e.target));
     element("prueferVerzeichnis").addEventListener("click", prueferSammeln);
-    element("prueferKopieren").addEventListener("click", e => protokollKopieren(e.target));
+
 }
 
 // CELEX für Urteile. Fehlende Leserechte, Beschlüsse und abweichende Treffer bleiben offen.
@@ -404,7 +461,7 @@ async function euPruefen(z, p) {
   const id = "6" + jahr + fall[1] + "J" + fall[2].padStart(4, "0");
   p.euLink = "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:" + id;
   try {
-    const antwort = await fetch(p.euLink, {signal: zeitgrenze(7000), credentials:"omit"});
+    const antwort = await fetch(p.euLink, {signal: abfrageSignal(7000), credentials:"omit"});
     if (antwort.ok) {
       const html = await antwort.text();
       const meta = html.match(/<meta\b[^>]*>/gi) || [];
@@ -414,7 +471,12 @@ async function euPruefen(z, p) {
         return;
       }
     }
-  } catch { /* Word kann den Abruf blockieren. */ }
+    else if(antwort.status!==404)throw Error("EUR-Lex");
+  } catch {
+    p.ausfall="EUR-Lex";
+    p.befunde.push("EUR-Lex ist derzeit nicht erreichbar. Die Existenz bleibt ungeprüft.");
+    return;
+  }
   p.befunde.push("Existenz nicht geprüft. Bitte Rechtssache und ECLI auf EUR-Lex vergleichen.");
 }
 
@@ -440,6 +502,7 @@ async function korrigieren(p, alt, neu, taste) {
     });
     pruefErgebnis = [];
     protokollZeigen([]);
+    element("ketten").hidden = true; empfehlungPlanen();
     element("prueferMeldung").textContent = "Fn " + p.fn + " geändert. Für aktuelle Ergebnisse erneut prüfen.";
   } catch (e) {
     element("prueferMeldung").textContent = e.message;

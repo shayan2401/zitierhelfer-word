@@ -17,7 +17,7 @@ const pw = await import(process.env.PLAYWRIGHT || "playwright");
 const html = fs.readFileSync("docs/taskpane.html","utf8");
 const manifest = fs.readFileSync("manifest.xml","utf8");
 assert.doesNotMatch(html,/farbwahl|prefers-color-scheme|data-farbe|zitierhelfer-farbe/);
-assert.equal(manifest.match(/taskpane\.html\?v=130"/g)?.length,3);
+assert.equal(manifest.match(/taskpane\.html\?v=180"/g)?.length,3);
 const panes=["capture","checkPane","library","lists"];
 const profiles=["1.1","1.3","1.4","1.5","offline","delayed","broken","storage","legacy"];
 async function check(engine){

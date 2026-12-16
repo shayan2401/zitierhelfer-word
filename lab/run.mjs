@@ -11,7 +11,7 @@ const out='lab/out', flags=new Set(process.argv.slice(2));
 const source=()=>fs.readFileSync(htmlPath,'utf8');
 const read=f=>fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):[];
 const save=(f,o)=>{fs.writeFileSync(f+'.tmp',JSON.stringify(o,null,2));fs.renameSync(f+'.tmp',f)};
-const inputs=['quelle','tests','bauen.mjs','addin.js','pruefer.js','manifest.vorlage.xml','lab/cases.json','lab/control.json','lab/local'];
+const inputs=['quelle','tests','bauen.mjs','manifest.vorlage.xml','lab/cases.json','lab/control.json','lab/local'];
 fs.mkdirSync(out,{recursive:true});
 fs.mkdirSync('lab/local',{recursive:true});
 function snapshot(){
@@ -24,12 +24,12 @@ function snapshot(){
 }
 function copy(dir){
   fs.mkdirSync(dir,{recursive:true});
-  for(const name of inputs.slice(0,6)) fs.cpSync(name,dir+'/'+name,{recursive:true});
+  for(const name of inputs.slice(0,4)) fs.cpSync(name,dir+'/'+name,{recursive:true});
 }
 function suites(dir) {
   const tests=[['bauen.mjs',htmlPath,'https://shayan2401.github.io/zitierhelfer-word'],
     ...['azr','zitate','ki'].map(n=>['quelle/tests/'+n+'.test.mjs','docs/taskpane.html']),
-    ...['zitierstil','bestand','import','word','oberflaeche','quellen'].map(n=>['tests/'+n+'.test.mjs'])];
+    ...['zitierstil','zitierwahl','recherche','bestand','import','word','oberflaeche','quellen','provider','ketten','speicher'].map(n=>['tests/'+n+'.test.mjs'])];
   if(fs.existsSync(dir+'/quelle/tests/lesedaten')&&fs.existsSync(dir+'/quelle/tests/erkennung-soll.json'))
     tests.push(['quelle/tests/erkennung.test.mjs','docs/taskpane.html']);
   const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>['PATH','HOME','TMPDIR','TEMP','SystemRoot','CHROME','PLAYWRIGHT','PLAYWRIGHT_BROWSERS_PATH','LD_LIBRARY_PATH'].includes(k)));
