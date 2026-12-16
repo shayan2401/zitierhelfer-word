@@ -31,7 +31,7 @@ document.addEventListener("click",e=>{if(e.target.closest("a"))e.preventDefault(
 `;
 const out=html.replace(/<script defer src="https:\/\/appsforoffice[^>]+><\/script>/,()=>'<script>'+demo+'</script>')
  .replace(/connect-src [^;]+;/,"connect-src 'none';")
- .replace('</style>','#demo{position:fixed;bottom:0;left:0;right:0;width:100%;margin:0;color:#faf9f5;background:#484640;font:14px var(--ui);z-index:10}body{padding-bottom:65px}</style>')
+ .replace('</style>','#demo{display:block;width:100%;margin:24px 0 0;color:#faf9f5;background:#484640;font:14px var(--ui)}</style>')
  .replaceAll("localStorage.","demoSpeicher.")
  .replace('<script>'+demo,'<script>const demoSpeicher={getItem:()=>null,setItem(){},removeItem(){}};'+demo);
 fs.mkdirSync("lab/out",{recursive:true});

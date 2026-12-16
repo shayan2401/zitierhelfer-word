@@ -43,6 +43,10 @@ for(const engine of (process.env.ENGINES||'chromium,webkit,firefox').split(','))
    await p.setViewportSize({width:390,height:780});
   }
   await screen("01-pruefung");
+  assert.ok(await p.locator(".pruefung > a").evaluateAll(links=>links.length>=2&&links.every(link=>{
+   const next=link.nextElementSibling;
+   return !next||next.getBoundingClientRect().top>=link.getBoundingClientRect().bottom+6;
+  })),engine+" Abstand zwischen Quellenlink und Folgeaktion");
   await btn("Bei Lexis 360 suchen").click();
   assert.equal(await p.inputValue("#suchtext"),'Löw "Zak 2025/196"');
   await screen("03-lexis");
